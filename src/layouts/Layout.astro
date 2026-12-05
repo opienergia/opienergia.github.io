@@ -1,0 +1,48 @@
+---
+import '@fontsource-variable/montserrat';
+import '../styles/base.css';
+import { site } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFisso from '../components/WhatsAppFisso.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'it' | 'en';
+  altroLink?: string; // pagina nell'altra lingua
+}
+const { title, description, lang = 'it', altroLink } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{!site.lancio && <meta name="robots" content="noindex, nofollow">}
+<link rel="canonical" href={canonical}>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'it_IT'}>
+<slot name="head" />
+</head>
+<body>
+<a class="salta" href="#contenuto">{lang === 'en' ? 'Skip to content' : 'Vai al contenuto'}</a>
+<Header lang={lang} altroLink={altroLink} />
+<main id="contenuto">
+<slot />
+</main>
+<Footer lang={lang} />
+<WhatsAppFisso lang={lang} />
+</body>
+</html>

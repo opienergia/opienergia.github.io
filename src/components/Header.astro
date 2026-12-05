@@ -1,0 +1,50 @@
+---
+import { site } from '../data/site';
+import { menu } from '../data/pagine';
+interface Props { lang?: 'it' | 'en'; altroLink?: string }
+const { lang = 'it', altroLink } = Astro.props;
+const voci = menu[lang];
+const percorso = Astro.url.pathname;
+const linkIt = lang === 'it' ? percorso : (altroLink ?? '/');
+const linkEn = lang === 'en' ? percorso : (altroLink ?? '/#english');
+const home = lang === 'en' ? '/en/' : '/';
+---
+<div class="top"><div class="wrap">
+  <span>{site.sede.via}, {site.sede.citta} · <b>{lang === 'en' ? 'Mon-Fri from 8:30am' : 'Lun-Ven dalle 8:30'}</b></span>
+  <span class="dx">{lang === 'en' ? 'Lorenzo answers on' : 'Risponde Lorenzo al'} <a href={site.telefonoLink}><b>{site.telefono}</b></a></span>
+</div></div>
+<header class="testata">
+  <div class="wrap">
+    <a class="logo" href={home}><img src="/img/logo-opi-energia-negativo.svg" alt="Opi Energia" width="118" height="62"></a>
+    <nav class="menu" id="menu-principale" aria-label={lang === 'en' ? 'Main menu' : 'Menu principale'}>
+      {voci.map((v) => v.href
+        ? <a href={v.href} aria-current={v.href === percorso ? 'page' : undefined}>{v.testo}</a>
+        : null)}
+    </nav>
+    <div class="dx">
+      <div class="lingua">
+        <a class={lang === 'it' ? 'on' : undefined} href={linkIt} hreflang="it" lang="it" aria-label="Italiano">IT</a>
+        <a class={lang === 'en' ? 'on' : undefined} href={linkEn} hreflang="en" lang="en" aria-label="English">EN</a>
+      </div>
+      <a class="btn-h" href="#invia">{lang === 'en' ? 'Free bill check' : 'Analisi gratuita'}</a>
+      <button class="menu-btn" type="button" aria-controls="menu-principale" aria-expanded="false" aria-label={lang === 'en' ? 'Open menu' : 'Apri il menu'}>
+        <svg class="apri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="chiudi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  const testata = document.querySelector('header.testata');
+  const bottone = testata?.querySelector('.menu-btn');
+  bottone?.addEventListener('click', () => {
+    const aperto = testata!.classList.toggle('aperto');
+    bottone.setAttribute('aria-expanded', String(aperto));
+  });
+  testata?.querySelectorAll('nav.menu a').forEach((a) =>
+    a.addEventListener('click', () => {
+      testata.classList.remove('aperto');
+      bottone?.setAttribute('aria-expanded', 'false');
+    }),
+  );
+</script>

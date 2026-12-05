@@ -1,0 +1,41 @@
+---
+import { site, rigaLegale } from '../data/site';
+import { piede, type Voce } from '../data/pagine';
+interface Props { lang?: 'it' | 'en' }
+const { lang = 'it' } = Astro.props;
+const p = piede.it;
+---
+<footer class="piede">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href={lang === 'en' ? '/en/' : '/'}><img src="/img/logo-opi-energia-negativo.svg" alt="Opi Energia" width="106" height="56"></a>
+        <p style="margin-top:16px;max-width:300px">{lang === 'en'
+          ? 'We explain your bill, then you decide. Electricity and gas in the province of Imperia.'
+          : 'Ti spieghiamo la bolletta, poi decidi tu. Luce e gas in provincia di Imperia.'}</p>
+      </div>
+      <div>
+        <h2>{lang === 'en' ? 'Contact' : 'Contatti'}</h2>
+        <ul>
+          <li><a href={site.telefonoLink}>{site.telefono}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>{site.sede.via}, {site.sede.cap} {site.sede.citta}</li>
+        </ul>
+        <p class="orari" style="margin-top:14px">{site.orari[lang][0]}<br>{site.orari[lang][1]}</p>
+      </div>
+      <div>
+        <h2>{lang === 'en' ? 'Who we help' : 'Per chi'}</h2>
+        <ul>{p.perChi.map((v) => <li>{v.href ? <a href={v.href}>{v.testo}</a> : v.testo}</li>)}</ul>
+      </div>
+      <div>
+        <h2>{lang === 'en' ? 'Useful' : 'Utili'}</h2>
+        <ul>
+          {p.utili.slice(0, 1).map((v) => <li>{v.href ? <a href={v.href}>{v.testo}</a> : v.testo}</li>)}
+          <li><a href={site.portaleArera} rel="noopener" target="_blank">Portale Offerte ARERA</a></li>
+          {p.utili.slice(1).map((v) => <li>{v.href ? <a href={v.href}>{v.testo}</a> : v.testo}</li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="riga">{rigaLegale(lang)}</div>
+  </div>
+</footer>

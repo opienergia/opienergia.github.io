@@ -1,0 +1,7 @@
+---
+import IconaWhatsApp from './IconaWhatsApp.astro';
+import { linkWhatsApp, testiWhatsApp } from '../data/site';
+interface Props { lang?: 'it' | 'en' }
+const { lang = 'it' } = Astro.props;
+---
+<a class="wa-fisso" href={linkWhatsApp(testiWhatsApp[lang])} aria-label={lang === 'en' ? 'Message us on WhatsApp' : 'Scrivi su WhatsApp'}><IconaWhatsApp /></a>
