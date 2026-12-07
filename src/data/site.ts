@@ -29,7 +29,7 @@ export const site = {
   },
 
   // URL della web app Apps Script del modulo bolletta (fase 4). Vuoto = modulo non attivo.
-  moduloUrl: '',
+  moduloUrl: 'https://script.google.com/macros/s/AKfycbzGBLbidAuEXtCoGIfhdHsUuVn2wuwCmZE0IQ9gYYOTXr84sBCymxV8mUVtBRyqyCdj/exec',
 
   portaleArera: 'https://www.ilportaleofferte.it/',
 } as const;

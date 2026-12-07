@@ -1,0 +1,261 @@
+---
+// Modulo per caricare la bolletta. Manda i dati all'Apps Script dell'account puntoemmeenergia
+// (URL in site.moduloUrl). Se l'URL manca o l'invio non riesce, rimanda a WhatsApp.
+import { site, linkWhatsApp, testiWhatsApp } from '../data/site';
+
+interface Props {
+  lang?: 'it' | 'en';
+  titolo?: string;
+}
+const { lang = 'it', titolo } = Astro.props;
+const en = lang === 'en';
+const wa = linkWhatsApp(testiWhatsApp[lang]);
+const privacy = en ? '/en/privacy/' : '/privacy/';
+
+const t = en
+  ? {
+      titolo: 'Or upload it here',
+      nome: 'Name',
+      nomePh: 'Your name',
+      tel: 'Phone',
+      telPh: 'With country code, e.g. +44 7700 900123',
+      email: 'Email (optional)',
+      emailPh: 'If you prefer email to WhatsApp',
+      tipo: 'The bill is for',
+      tipi: [['home', 'My home in Italy'], ['second home', 'A second home or holiday let'], ['condominium', 'A condominium'], ['business', 'A business']],
+      file: 'Bill',
+      drop: '<b>Choose the file</b> or drop it here<br><small>PDF or photos, up to 4 files. The first page is enough</small>',
+      cambia: 'Tap to change',
+      scelti: 'files chosen',
+      invia: 'Send the bill',
+      invio: 'Sending...',
+      ok: 'Received. We will get back to you within the day, Monday to Friday.',
+      errNome: 'Please write your name.',
+      errTel: 'Please write a phone number we can call.',
+      errEmail: 'The email address does not look right.',
+      errFile: 'Choose at least one file (PDF or photo).',
+      errTroppi: 'You can send up to 4 files.',
+      errPeso: 'The files are too big (max 10 MB each, 20 MB in total). Send a photo of the first page, or use WhatsApp.',
+      errTipoFile: 'Only PDF or photos (JPG, PNG, WEBP, HEIC).',
+      errInvio: 'Sending did not work. Send it on WhatsApp instead, it takes a second:',
+      nonAttivo: 'Uploading from the website will be active in a few days. For now send it on WhatsApp, it takes a second:',
+      apriWa: 'open WhatsApp',
+      legal: `Your details and your bill are handled by ${site.legale.ragioneSociale} (Opi Energia brand) only to check the bill and get back to you.`,
+      privacy: 'Privacy notice',
+    }
+  : {
+      titolo: 'Oppure caricala qui',
+      nome: 'Nome',
+      nomePh: 'Come ti chiami',
+      tel: 'Telefono',
+      telPh: 'Per richiamarti',
+      email: '',
+      emailPh: '',
+      tipo: 'La bolletta è di',
+      tipi: [['casa', 'Casa dove abito'], ['seconda casa', 'Seconda casa o casa in affitto'], ['condominio', 'Condominio'], ['attività', 'Attività o azienda']],
+      file: 'Bolletta',
+      drop: '<b>Scegli il file</b> o trascinalo qui<br><small>PDF o foto, fino a 4 file. Basta la prima pagina</small>',
+      cambia: 'Tocca per cambiare',
+      scelti: 'file scelti',
+      invia: 'Invia la bolletta',
+      invio: 'Invio in corso...',
+      ok: 'Ricevuta, ti scriviamo in giornata, dal lunedì al venerdì.',
+      errNome: 'Scrivi il tuo nome.',
+      errTel: 'Scrivi un numero di telefono per richiamarti.',
+      errEmail: '',
+      errFile: 'Scegli almeno un file (PDF o foto).',
+      errTroppi: 'Puoi mandare al massimo 4 file.',
+      errPeso: 'I file sono troppo pesanti (massimo 10 MB ciascuno, 20 MB in tutto). Manda una foto della prima pagina, oppure usa WhatsApp.',
+      errTipoFile: 'Solo PDF o foto (JPG, PNG, WEBP, HEIC).',
+      errInvio: 'L’invio non è riuscito. Mandala su WhatsApp, ci vuole un attimo:',
+      nonAttivo: 'Il caricamento dal sito si attiva nei prossimi giorni. Per ora mandala su WhatsApp, ci vuole un attimo:',
+      apriWa: 'apri WhatsApp',
+      legal: `I dati e la bolletta sono trattati da ${site.legale.ragioneSociale} (marchio Opi Energia) solo per analizzarla e ricontattarti.`,
+      privacy: 'Informativa privacy',
+    };
+const id = `mb-${lang}`;
+---
+
+<form
+  class="modulo modulo-bolletta"
+  id={id}
+  novalidate
+  data-url={site.moduloUrl}
+  data-lang={lang}
+  data-t={JSON.stringify({ cambia: t.cambia, scelti: t.scelti, invio: t.invio, invia: t.invia, ok: t.ok, errNome: t.errNome, errTel: t.errTel, errEmail: t.errEmail, errFile: t.errFile, errTroppi: t.errTroppi, errPeso: t.errPeso, errTipoFile: t.errTipoFile, errInvio: t.errInvio, nonAttivo: t.nonAttivo })}
+>
+  <h3>{titolo ?? t.titolo}</h3>
+  <div class="mb-campi">
+    <label for={`${id}-nome`}>{t.nome}</label>
+    <input id={`${id}-nome`} name="nome" autocomplete="name" placeholder={t.nomePh} maxlength="80" required>
+    <label for={`${id}-tel`}>{t.tel}</label>
+    <input id={`${id}-tel`} name="telefono" type="tel" autocomplete="tel" placeholder={t.telPh} maxlength="30" required>
+    {en && (
+      <>
+        <label for={`${id}-email`}>{t.email}</label>
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" placeholder={t.emailPh} maxlength="120">
+      </>
+    )}
+    <label for={`${id}-tipo`}>{t.tipo}</label>
+    <select id={`${id}-tipo`} name="tipo">
+      {t.tipi.map(([v, testo]) => <option value={v}>{testo}</option>)}
+    </select>
+    <label for={`${id}-file`}>{t.file}</label>
+    <label class="drop" for={`${id}-file`} set:html={t.drop} />
+    <input id={`${id}-file`} name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,image/*" multiple hidden>
+    <div class="mb-hp" aria-hidden="true">
+      <label for={`${id}-website`}>Website</label>
+      <input id={`${id}-website`} name="website" tabindex="-1" autocomplete="off">
+    </div>
+    <button type="submit">{t.invia}</button>
+  </div>
+  <p class="avviso" role="status" aria-live="polite"><span class="mb-msg"></span> <a class="mb-wa" href={wa}>{t.apriWa}</a></p>
+  <p class="mb-ok" role="status" aria-live="polite">{t.ok}</p>
+  <p class="legal">{t.legal} <a href={privacy}>{t.privacy}</a></p>
+</form>
+
+<style>
+  .mb-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .modulo-bolletta select { appearance: auto; }
+  .modulo-bolletta button[disabled] { opacity: .7; cursor: wait; }
+  .mb-ok { display: none; margin-top: 14px; background: #E7F7EC; border-radius: 12px; padding: 16px; font-size: 16px; font-weight: 700; color: var(--notte); }
+  .modulo-bolletta.inviato .mb-ok { display: block; }
+  .modulo-bolletta.inviato .mb-campi { display: none; }
+  .modulo-bolletta .avviso .mb-wa { white-space: nowrap; }
+  .modulo-bolletta .avviso.solo-testo .mb-wa { display: none; }
+</style>
+
+<script>
+  const ESTENSIONI = ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'];
+  const MAX_FILE = 4;
+  const MAX_BYTE_FILE = 10 * 1024 * 1024;
+  const MAX_BYTE_TOTALE = 20 * 1024 * 1024;
+  const LATO_MAX = 2000;
+
+  function leggiBase64(blob: Blob): Promise<string> {
+    return new Promise((ok, ko) => {
+      const r = new FileReader();
+      r.onload = () => ok(String(r.result).split(',')[1] || '');
+      r.onerror = () => ko(r.error);
+      r.readAsDataURL(blob);
+    });
+  }
+
+  // Le foto vengono ridotte a 2000 px JPEG. Se il browser non sa leggerle (es. HEIC), partono come sono.
+  async function riduci(f: File): Promise<{ nome: string; tipo: string; blob: Blob }> {
+    const immagine = /^image\/(jpeg|png|webp)$/i.test(f.type);
+    if (!immagine) return { nome: f.name, tipo: f.type || 'application/octet-stream', blob: f };
+    try {
+      const bmp = await createImageBitmap(f);
+      const scala = Math.min(1, LATO_MAX / Math.max(bmp.width, bmp.height));
+      if (scala === 1 && f.type === 'image/jpeg' && f.size < 2 * 1024 * 1024) {
+        bmp.close();
+        return { nome: f.name, tipo: f.type, blob: f };
+      }
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * scala);
+      c.height = Math.round(bmp.height * scala);
+      const ctx = c.getContext('2d');
+      if (!ctx) throw new Error('canvas');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(bmp, 0, 0, c.width, c.height);
+      bmp.close();
+      const blob: Blob | null = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.85));
+      if (!blob) throw new Error('toBlob');
+      return { nome: f.name.replace(/\.[^.]+$/, '') + '.jpg', tipo: 'image/jpeg', blob };
+    } catch {
+      return { nome: f.name, tipo: f.type || 'application/octet-stream', blob: f };
+    }
+  }
+
+  document.querySelectorAll<HTMLFormElement>('form.modulo-bolletta').forEach((modulo) => {
+    const inizio = Date.now();
+    const url = modulo.dataset.url || '';
+    const lingua = modulo.dataset.lang === 'en' ? 'en' : 'it';
+    const t = JSON.parse(modulo.dataset.t || '{}');
+    const file = modulo.querySelector<HTMLInputElement>('input[type="file"]');
+    const drop = modulo.querySelector<HTMLElement>('.drop');
+    const avviso = modulo.querySelector<HTMLElement>('.avviso');
+    const msg = modulo.querySelector<HTMLElement>('.mb-msg');
+    const bottone = modulo.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    function mostra(testo: string, conWhatsApp: boolean) {
+      if (!avviso || !msg) return;
+      msg.textContent = testo;
+      avviso.classList.toggle('solo-testo', !conWhatsApp);
+      avviso.classList.add('on');
+    }
+
+    file?.addEventListener('change', () => {
+      if (!drop || !file.files?.length) return;
+      const b = document.createElement('b');
+      b.textContent = file.files.length === 1 ? file.files[0].name : `${file.files.length} ${t.scelti}`;
+      const s = document.createElement('small');
+      s.textContent = t.cambia;
+      drop.replaceChildren(b, document.createElement('br'), s);
+    });
+
+    // Trascinamento del file sul riquadro
+    drop?.addEventListener('dragover', (e) => { e.preventDefault(); });
+    drop?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      if (!file || !e.dataTransfer?.files?.length) return;
+      file.files = e.dataTransfer.files;
+      file.dispatchEvent(new Event('change'));
+    });
+
+    modulo.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      avviso?.classList.remove('on');
+      if (!url) { mostra(t.nonAttivo, true); return; }
+
+      const val = (n: string) => (modulo.elements.namedItem(n) as HTMLInputElement | null)?.value.trim() || '';
+      const nome = val('nome');
+      const telefono = val('telefono');
+      const email = val('email');
+      if (!nome) { mostra(t.errNome, false); return; }
+      if ((telefono.match(/\d/g) || []).length < 6) { mostra(t.errTel, false); return; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { mostra(t.errEmail, false); return; }
+      const scelti = Array.from(file?.files || []);
+      if (!scelti.length) { mostra(t.errFile, false); return; }
+      if (scelti.length > MAX_FILE) { mostra(t.errTroppi, false); return; }
+      for (const f of scelti) {
+        const est = (f.name.split('.').pop() || '').toLowerCase();
+        if (!ESTENSIONI.includes(est) && f.type !== 'application/pdf' && !/^image\//.test(f.type)) { mostra(t.errTipoFile, false); return; }
+      }
+
+      if (bottone) { bottone.disabled = true; bottone.textContent = t.invio; }
+      try {
+        const pronti = await Promise.all(scelti.map(riduci));
+        let totale = 0;
+        for (const p of pronti) {
+          totale += p.blob.size;
+          if (p.blob.size > MAX_BYTE_FILE || totale > MAX_BYTE_TOTALE) { mostra(t.errPeso, true); return; }
+        }
+        const corpo = {
+          nome, telefono, email,
+          tipo: val('tipo'),
+          lingua,
+          pagina: location.pathname,
+          website: val('website'),
+          t: Date.now() - inizio,
+          file: await Promise.all(pronti.map(async (p) => ({ nome: p.nome, tipo: p.tipo, dati: await leggiBase64(p.blob) }))),
+        };
+        // text/plain: niente richiesta preventiva CORS verso Apps Script
+        const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corpo) });
+        const esito = await r.json().catch(() => ({ ok: false }));
+        if (!esito.ok) {
+          mostra(esito.errore === 'dimensione' ? t.errPeso : esito.errore === 'tipo-file' ? t.errTipoFile : t.errInvio, true);
+          return;
+        }
+        modulo.classList.add('inviato');
+        modulo.dispatchEvent(new CustomEvent('bolletta-inviata', { bubbles: true }));
+      } catch {
+        mostra(t.errInvio, true);
+      } finally {
+        if (bottone) { bottone.disabled = false; bottone.textContent = t.invia; }
+      }
+    });
+  });
+</script>
