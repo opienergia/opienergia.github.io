@@ -8,8 +8,10 @@ interface Props {
   whatsapp?: boolean;
   invia?: boolean;
   classe?: string;
+  lang?: 'it' | 'en';
 }
-const { k, testo, whatsapp = true, invia = true, classe } = Astro.props;
+const { k, testo, whatsapp = true, invia = true, classe, lang = 'it' } = Astro.props;
+const en = lang === 'en';
 ---
 <section class:list={['hero hero-p', classe]}>
   <div class="wrap">
@@ -19,8 +21,8 @@ const { k, testo, whatsapp = true, invia = true, classe } = Astro.props;
       <p>{testo}</p>
       {(whatsapp || invia) && (
         <div class="cta">
-          {whatsapp && <a class="btn btn-y" href={linkWhatsApp(testiWhatsApp.it)}><IconaWhatsApp />Manda la bolletta su WhatsApp</a>}
-          {invia && <a class="btn btn-o" href="#invia">Caricala dal sito</a>}
+          {whatsapp && <a class="btn btn-y" href={linkWhatsApp(testiWhatsApp[lang])}><IconaWhatsApp />{en ? 'Send your bill on WhatsApp' : 'Manda la bolletta su WhatsApp'}</a>}
+          {invia && <a class="btn btn-o" href="#invia">{en ? 'Upload it here' : 'Caricala dal sito'}</a>}
         </div>
       )}
       <slot name="dopo" />

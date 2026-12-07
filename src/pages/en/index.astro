@@ -1,0 +1,85 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import IconaWhatsApp from '../../components/IconaWhatsApp.astro';
+import Bolletta from '../../components/Bolletta.astro';
+import PassiComeFunziona from '../../components/PassiComeFunziona.astro';
+import Persona from '../../components/Persona.astro';
+import RegoleDelGioco from '../../components/RegoleDelGioco.astro';
+import Faq from '../../components/Faq.astro';
+import Finale from '../../components/Finale.astro';
+import { linkWhatsApp, testiWhatsApp } from '../../data/site';
+
+const wa = linkWhatsApp(testiWhatsApp.en);
+---
+<Layout
+  lang="en"
+  title="Opi Energia | Your Italian energy bill, explained in English"
+  description="Own a home on the Italian Riviera? Send us a photo of your electricity or gas bill and we explain it line by line, in English. Free, no obligation, from a local office in Imperia."
+>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Your Italian bill, <span class="hl">explained</span> in English. Then you decide.</h1>
+        <p>Send us a photo of your electricity or gas bill. We read it line by line and tell you in plain English what you are really paying and whether there is a better option. Free, with no obligation, from a real office in Imperia.</p>
+        <div class="cta">
+          <a class="btn btn-y" href={wa}><IconaWhatsApp />Send your bill on WhatsApp</a>
+          <a class="btn btn-o" href="#invia">Upload it here</a>
+        </div>
+        <ul class="rassicura"><li>Free</li><li>No obligation</li><li>A photo of the first page is enough</li></ul>
+      </div>
+      <Bolletta lang="en" />
+    </div>
+  </section>
+
+  <div class="band"><span>Switching costs nothing</span><span>Your power never goes off</span><span>The new supplier cancels the old contract</span><span>We handle the paperwork</span><span>You keep the same meter</span></div>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="k">What we look at</div>
+      <h2>Three things on an Italian bill that are <span class="hl-az">easy to miss</span>.</h2>
+      <div class="guardiamo">
+        <div class="g"><div class="num" aria-hidden="true">01</div><h3>The real price</h3><p>The price in the offer is not what you pay. We add grid losses and balancing costs and give you the true figure in €/kWh.</p></div>
+        <div class="g"><div class="num" aria-hidden="true">02</div><h3>The fixed fees</h3><p>A fixed fee of 15.00 €/month is 180 € a year, even if the house stays closed all winter. In a holiday home it is often the biggest item.</p></div>
+        <div class="g"><div class="num" aria-hidden="true">03</div><h3>The end date</h3><p>Many fixed-price offers end after 12 or 24 months and then the price changes. We let you know before that happens.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <PassiComeFunziona lang="en" />
+
+  <section class="s split">
+    <div class="wrap">
+      <div>
+        <div class="k">Who we help</div>
+        <h2>Foreign owners with a home on the Riviera.</h2>
+        <p class="lead">Most of our English-speaking clients live abroad and spend a few months a year in the province of Imperia. Bills arrive in Italian, the terms are unfamiliar, and nobody local to ask.</p>
+      </div>
+      <div>
+        <ul class="spunte">
+          <li>Holiday homes that stay empty for months but still get full bills</li>
+          <li>Houses just bought or inherited, where the contract has to move to your name</li>
+          <li>People moving to Italy who need electricity and gas set up</li>
+          <li>Owners who live abroad and want everything done by WhatsApp or email</li>
+        </ul>
+        <p style="margin-top:22px"><a class="btn btn-nv" href="/en/second-homes/">Bills for a second home</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Persona lang="en" />
+
+  <RegoleDelGioco lang="en" />
+
+  <Faq
+    lang="en"
+    titolo="What owners usually ask us."
+    domande={[
+      ['Will my power go off when I switch?', 'No, never. Only the company that sends you the bill changes. The grid and the meter stay exactly the same.'],
+      ['Do I have to cancel my old contract?', 'No. The new supplier sends the cancellation for you. You do not have to write to anyone.'],
+      ['Do I need to be in Italy?', 'No. We look at the bill on WhatsApp or by email, you sign the contract online and we follow the paperwork from Imperia.'],
+      ['Can I change my mind?', 'Yes. You have 14 days to change your mind after signing, and you can always switch supplier again later.'],
+    ]}
+  />
+
+  <Finale lang="en" />
+</Layout>

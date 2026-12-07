@@ -8,25 +8,29 @@ interface Props {
   k?: string;
   titolo?: string;
   testo?: string;
+  lang?: 'it' | 'en';
 }
+const en = Astro.props.lang === 'en';
 const {
   id = 'chi-risponde',
-  k = 'Chi risponde',
-  titolo = 'Lorenzo, non un call center.',
-  testo = "Da tre anni leggo bollette di famiglie e aziende della Riviera. Opi Energia siamo io e Fabio Operti, a Imperia. Quando ci scrivi su WhatsApp ti rispondo io, e se un'offerta non ti conviene sono il primo a dirtelo. Parlo inglese fluente, quindi seguo volentieri anche chi ha casa in Riviera e vive all'estero.",
+  k = en ? 'Who answers' : 'Chi risponde',
+  titolo = en ? 'Lorenzo, not a call centre.' : 'Lorenzo, non un call center.',
+  testo = en
+    ? "I have been reading energy bills for families and businesses on the Riviera for three years. Opi Energia is me and my father Fabio Operti, in Imperia. When you message us on WhatsApp, I am the one who answers, in English, and if a deal is not right for you I will be the first to say so."
+    : "Da tre anni leggo bollette di famiglie e aziende della Riviera. Opi Energia siamo io e Fabio Operti, a Imperia. Quando ci scrivi su WhatsApp ti rispondo io, e se un'offerta non ti conviene sono il primo a dirtelo. Parlo inglese fluente, quindi seguo volentieri anche chi ha casa in Riviera e vive all'estero.",
 } = Astro.props;
 ---
 <section class="s" style="padding-bottom:0" id={id}>
   <div class="persona">
     <div class="wrap">
       <div class="ritratto">
-        <Foto src={fotoLorenzo} alt="Lorenzo Operti nell'ufficio di Opi Energia a Imperia" widths={[340, 680, 900]} sizes="(max-width: 900px) 100vw, 340px" />
+        <Foto src={fotoLorenzo} alt={en ? 'Lorenzo Operti in the Opi Energia office in Imperia' : "Lorenzo Operti nell'ufficio di Opi Energia a Imperia"} widths={[340, 680, 900]} sizes="(max-width: 900px) 100vw, 340px" />
       </div>
       <div>
         <div class="k" style="color:var(--giallo)">{k}</div>
         <h2>{titolo}</h2>
         <p>{testo}</p>
-        <span class="tag">📍 {site.sede.via}, {site.sede.citta} · meglio su appuntamento</span>
+        <span class="tag">📍 {site.sede.via}, {site.sede.citta} · {en ? 'best by appointment' : 'meglio su appuntamento'}</span>
       </div>
     </div>
   </div>

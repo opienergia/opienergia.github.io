@@ -5,6 +5,7 @@ import { site } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFisso from '../components/WhatsAppFisso.astro';
+import { coppiaDi } from '../data/pagine';
 
 interface Props {
   title: string;
@@ -14,6 +15,9 @@ interface Props {
 }
 const { title, description, lang = 'it', altroLink } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
+// hreflang solo per le pagine che hanno la gemella nell'altra lingua (tabella in pagine.ts)
+const coppia = Astro.url.pathname.startsWith('/404') ? null : coppiaDi(Astro.url.pathname);
+const altra = altroLink ?? (coppia ? (lang === 'en' ? coppia.it : coppia.en) : undefined);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -34,11 +38,14 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonical}>
 <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'it_IT'}>
+{coppia && <link rel="alternate" hreflang="it" href={new URL(coppia.it, site.url).href}>}
+{coppia && <link rel="alternate" hreflang="en" href={new URL(coppia.en, site.url).href}>}
+{coppia && <link rel="alternate" hreflang="x-default" href={new URL(coppia.it, site.url).href}>}
 <slot name="head" />
 </head>
 <body>
 <a class="salta" href="#contenuto">{lang === 'en' ? 'Skip to content' : 'Vai al contenuto'}</a>
-<Header lang={lang} altroLink={altroLink} />
+<Header lang={lang} altroLink={altra} />
 <main id="contenuto">
 <slot />
 </main>

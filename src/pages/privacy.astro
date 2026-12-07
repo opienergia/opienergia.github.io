@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TestataPagina from '../components/TestataPagina.astro';
+import Finale from '../components/Finale.astro';
+import { site } from '../data/site';
+
+const l = site.legale;
+const aggiornata = '7 dicembre 2026';
+// Statistiche: quando al lancio si attiva Umami (senza cookie) si cambia solo questa frase,
+// insieme alla gemella in src/pages/en/privacy.astro.
+const statistiche = 'Il sito non usa strumenti di statistica, non usa cookie di profilazione e non carica contenuti da altri siti.';
+---
+<Layout
+  title="Informativa privacy | Opi Energia"
+  description="Come Opi Energia (Punto Noleggio S.N.C.) tratta i dati e le bollette che ci mandi dal sito, su WhatsApp o per email: chi li vede, per quanto li teniamo, i tuoi diritti."
+>
+  <TestataPagina k="Privacy" testo="Che dati raccogliamo quando ci mandi una bolletta, perché li usiamo, chi li vede e per quanto tempo li teniamo. Scritto in modo semplice, ai sensi degli articoli 13 e 14 del Regolamento UE 2016/679 (GDPR)." whatsapp={false} invia={false}>
+    Informativa privacy
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <article class="articolo">
+        <h2>Chi tratta i tuoi dati</h2>
+        <p>Opi Energia è un marchio di {l.ragioneSociale}, che è il titolare del trattamento. La sede legale è in {l.sedeLegale}, con partita IVA e codice fiscale {l.piva}, REA {l.rea}. La sede operativa è in {site.sede.via}, {site.sede.cap} {site.sede.citta}.</p>
+        <p>Per qualsiasi domanda sui tuoi dati puoi scrivere a <a href={`mailto:${site.email}`}>{site.email}</a> oppure alla PEC <a href={`mailto:${l.pec}`}>{l.pec}</a>.</p>
+
+        <h2>Quali dati raccogliamo</h2>
+        <p>Se usi il modulo del sito ci dai il tuo nome, il numero di telefono, il tipo di utenza (casa, seconda casa, condominio o attività) e il file della bolletta. Se ci scrivi su WhatsApp, per email o ci chiami, riceviamo quello che ci mandi tu.</p>
+        <p>La bolletta contiene a sua volta altri dati, come il nome dell'intestatario, l'indirizzo della fornitura, a volte il codice fiscale, i codici POD o PDR, i consumi e il fornitore attuale. Ti chiediamo di non mandarci documenti che non servono a leggere la bolletta.</p>
+        <p>Nome e telefono ci servono per risponderti. Senza, non possiamo ricontattarti.</p>
+
+        <h2>Perché li usiamo</h2>
+        <p>Usiamo i dati solo per leggere la bolletta, farti i conti, risponderti e, se lo chiedi tu, prepararti una proposta. La base giuridica è l'esecuzione di misure precontrattuali adottate su tua richiesta (articolo 6, paragrafo 1, lettera b del GDPR).</p>
+        <p>Se decidi di attivare un'offerta, passiamo i dati necessari al fornitore che hai scelto, che li tratta come titolare autonomo secondo la sua informativa, che ricevi al momento della firma. Da quel momento conserviamo anche i documenti della pratica, per seguirla e per gli obblighi di legge, ad esempio quelli fiscali.</p>
+        <p>Non usiamo i tuoi dati per pubblicità, non ti iscriviamo a liste e non li vendiamo né li cediamo a nessuno. Il modulo non manda email automatiche: chi ti risponde è sempre una persona.</p>
+
+        <h2>Per quanto tempo li teniamo</h2>
+        <p>Le richieste a cui non segue un contratto le cancelliamo entro 12 mesi dall'invio. Per quelle arrivate dal modulo la cancellazione di file e dati è automatica. Quelle arrivate su WhatsApp o per email le cancelliamo noi con la stessa scadenza.</p>
+        <p>Se diventi cliente, conserviamo i dati per tutto il tempo in cui seguiamo le tue forniture e poi per il periodo richiesto dalla legge, ad esempio dieci anni per i documenti contabili.</p>
+
+        <h2>Chi può vederli</h2>
+        <p>I dati li vedono solo Lorenzo e Fabio Operti, che lavorano per Opi Energia. Per far funzionare il sito e la posta usiamo alcuni fornitori di servizi, che trattano i dati per nostro conto come responsabili del trattamento.</p>
+        <p>Google conserva i file e i dati del modulo nel Drive e nei Fogli dell'account Google dell'attività, e tramite Gmail ci manda l'avviso interno quando arriva una richiesta. GitHub ospita il sito e tiene registri tecnici delle visite, come l'indirizzo IP, per motivi di sicurezza. Aruba gestisce la casella {site.email}.</p>
+        <p>Se ci scrivi su WhatsApp, il servizio è fornito da WhatsApp secondo le sue condizioni e la sua informativa.</p>
+        <p>Google e GitHub sono società con sede anche negli Stati Uniti. Quando i dati escono dall'Unione europea, il trasferimento si basa sul Data Privacy Framework UE-USA o sulle clausole contrattuali standard approvate dalla Commissione europea.</p>
+
+        <h2>Statistiche e cookie</h2>
+        <p>{statistiche} Il dettaglio è nella pagina <a href="/cookie/">cookie</a>.</p>
+
+        <h2>I tuoi diritti</h2>
+        <p>Puoi chiederci in qualsiasi momento di vedere i dati che abbiamo su di te, di correggerli o di cancellarli, di limitarne l'uso, di opporti al trattamento o di riceverli in un formato leggibile (articoli da 15 a 22 del GDPR). Basta una mail a <a href={`mailto:${site.email}`}>{site.email}</a> e ti rispondiamo entro un mese.</p>
+        <p>Se pensi che i tuoi dati siano trattati in modo non corretto, puoi presentare un reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it/" rel="noopener" target="_blank">garanteprivacy.it</a>).</p>
+
+        <h2>Modifiche</h2>
+        <p>Se cambiamo il modo in cui trattiamo i dati, aggiorniamo questa pagina. Ultimo aggiornamento il {aggiornata}.</p>
+      </article>
+    </div>
+  </section>
+
+  <Finale />
+</Layout>

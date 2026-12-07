@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TestataPagina from '../../components/TestataPagina.astro';
+import Finale from '../../components/Finale.astro';
+import { site } from '../../data/site';
+
+const l = site.legale;
+const aggiornata = '7 December 2026';
+// Analytics: when Umami (cookie-free) is switched on at launch, change only this sentence,
+// together with its twin in src/pages/privacy.astro.
+const statistiche = 'The website does not use analytics tools, does not use profiling cookies and does not load content from other websites.';
+---
+<Layout
+  lang="en"
+  title="Privacy notice | Opi Energia"
+  description="How Opi Energia (Punto Noleggio S.N.C.) handles the details and bills you send us through the website, on WhatsApp or by email: who sees them, how long we keep them, your rights."
+>
+  <TestataPagina lang="en" k="Privacy" testo="What data we collect when you send us a bill, why we use it, who sees it and how long we keep it. In plain English, under Articles 13 and 14 of the EU General Data Protection Regulation (GDPR)." whatsapp={false} invia={false}>
+    Privacy notice
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <article class="articolo">
+        <p>This is an English version for your convenience. If the two versions ever differ, the Italian <a href="/privacy/" hreflang="it">informativa privacy</a> prevails.</p>
+
+        <h2>Who is responsible for your data</h2>
+        <p>Opi Energia is a brand of {l.ragioneSociale}, which is the data controller. Its registered office is at {l.sedeLegale}, Italy, VAT and tax code {l.piva}, REA {l.rea}. Our office is at {site.sede.via}, {site.sede.cap} {site.sede.citta}.</p>
+        <p>For any question about your data, write to <a href={`mailto:${site.email}`}>{site.email}</a> or to our certified email address <a href={`mailto:${l.pec}`}>{l.pec}</a>.</p>
+
+        <h2>What we collect</h2>
+        <p>If you use the form on the website, you give us your name, your phone number, the type of supply (home, second home, condominium or business), the bill file and, if you choose to, your email address. If you write to us on WhatsApp or by email, or call us, we receive whatever you send.</p>
+        <p>The bill itself contains other details, such as the account holder's name, the supply address, sometimes the tax code, the POD or PDR codes, your usage and your current supplier. Please don't send us documents that are not needed to read the bill.</p>
+        <p>We need your name and a phone number (or email) to get back to you. Without them we cannot reply.</p>
+
+        <h2>Why we use it</h2>
+        <p>We use your data only to read the bill, work out the numbers, reply to you and, if you ask, prepare a proposal. The legal basis is taking steps at your request before entering into a contract (Article 6(1)(b) GDPR).</p>
+        <p>If you decide to sign up for an offer, we pass the necessary details to the supplier you choose, which handles them as an independent controller under its own privacy notice, given to you when you sign. From then on we also keep the documents of the contract, to follow it up and to meet legal obligations such as tax rules.</p>
+        <p>We do not use your data for advertising, we do not add you to mailing lists and we never sell or pass it on. The form does not send automatic emails: you always hear from a person.</p>
+
+        <h2>How long we keep it</h2>
+        <p>Requests that do not lead to a contract are deleted within 12 months of being sent. For requests made through the form, files and details are deleted automatically. Requests received on WhatsApp or by email are deleted by us on the same schedule.</p>
+        <p>If you become a client, we keep your data for as long as we look after your supplies and then for the period required by law, for example ten years for accounting records.</p>
+
+        <h2>Who can see it</h2>
+        <p>Only Lorenzo and Fabio Operti, who work for Opi Energia, see your data. To run the website and our email we use some service providers, which process data on our behalf as data processors.</p>
+        <p>Google stores the form files and details in the Drive and Sheets of the business's Google account, and Gmail sends us an internal alert when a request arrives. GitHub hosts the website and keeps technical logs of visits, such as IP addresses, for security. Aruba runs the {site.email} mailbox.</p>
+        <p>If you write to us on WhatsApp, that service is provided by WhatsApp under its own terms and privacy policy.</p>
+        <p>Google and GitHub are companies also based in the United States. When data leaves the European Union, the transfer relies on the EU-US Data Privacy Framework or on standard contractual clauses approved by the European Commission.</p>
+
+        <h2>Analytics and cookies</h2>
+        <p>{statistiche} The details are on the <a href="/en/cookies/">cookies</a> page.</p>
+
+        <h2>Your rights</h2>
+        <p>At any time you can ask us to see the data we hold about you, to correct or delete it, to restrict its use, to object to it being processed or to receive it in a portable format (Articles 15 to 22 GDPR). Just email <a href={`mailto:${site.email}`}>{site.email}</a> and we will reply within one month.</p>
+        <p>If you think your data is not being handled properly, you can complain to the Italian data protection authority, the Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it/" rel="noopener" target="_blank">garanteprivacy.it</a>), or to the authority of the EU country where you live.</p>
+
+        <h2>Changes</h2>
+        <p>If we change the way we handle data, we update this page. Last updated {aggiornata}.</p>
+      </article>
+    </div>
+  </section>
+
+  <Finale lang="en" />
+</Layout>

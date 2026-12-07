@@ -6,12 +6,18 @@ interface Props {
   titolo?: string;
   passi?: [string, string][];
   stile?: string;
+  lang?: 'it' | 'en';
 }
+const en = Astro.props.lang === 'en';
 const {
-  id = 'come',
-  k = 'Come funziona',
-  titolo = 'Tre passaggi, e la fatica è nostra.',
-  passi = [
+  id = en ? 'how' : 'come',
+  k = en ? 'How it works' : 'Come funziona',
+  titolo = en ? 'Three steps, and we do the legwork.' : 'Tre passaggi, e la fatica è nostra.',
+  passi = en ? [
+    ['You send us the bill', 'A photo of the first page on WhatsApp, or the PDF through the form below.'],
+    ['We send you the numbers', 'Within the day we tell you what you really pay and whether there is a better option. If your current deal is already good, we say so and that is the end of it.'],
+    ['If it makes sense, we handle the rest', 'Contract, cancellation of the old one and paperwork with the Italian supplier are on us. You sign online and keep paying your bill as before.'],
+  ] : [
     ['Ci mandi la bolletta', 'Una foto della prima pagina su WhatsApp, oppure il PDF dal modulo qui sotto.'],
     ['Ti scriviamo i conti', "In giornata ti diciamo quanto paghi davvero e se c'è di meglio. Se va già bene, te lo diciamo e finisce lì."],
     ['Se ti conviene, facciamo tutto noi', 'Contratto, disdetta e pratiche li seguiamo noi. Tu firmi e continui a pagare la bolletta come prima.'],

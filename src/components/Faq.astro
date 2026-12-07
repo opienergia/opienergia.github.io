@@ -5,9 +5,10 @@ interface Props {
   titolo?: string;
   domande?: [string, string][];
   stile?: string;
+  lang?: 'it' | 'en';
 }
 const {
-  k = 'Domande',
+  k = Astro.props.lang === 'en' ? 'Questions' : 'Domande',
   titolo = 'Le paure più comuni, una per una.',
   domande = [
     ['Resto senza luce durante il cambio?', 'No, mai. Cambia solo chi ti manda la bolletta, la rete e il contatore restano gli stessi.'],

@@ -1,9 +1,23 @@
 ---
 // "Le regole del gioco": come veniamo pagati, quali fornitori confrontiamo, niente promesse.
 import { site } from '../data/site';
-interface Props { stile?: string }
-const { stile } = Astro.props;
+interface Props { stile?: string; lang?: 'it' | 'en' }
+const { stile, lang = 'it' } = Astro.props;
+const en = lang === 'en';
 ---
+{en ? (
+<section class="s" style={stile}>
+  <div class="wrap">
+    <div class="k">The ground rules</div>
+    <h2>Three things we tell you <span class="hl">up front</span>.</h2>
+    <div class="onesta">
+      <div class="o y"><h3>You pay us nothing</h3><p>If you decide to switch, the supplier you sign with pays us. If you don't switch, you owe us nothing.</p></div>
+      <div class="o"><h3>We don't compare the whole market</h3><p>We work with a few suppliers, including AGN Energia and eVISO. For a general comparison there is the <a href={site.portaleArera} rel="noopener" target="_blank">ARERA offers portal</a> (in Italian).</p></div>
+      <div class="o"><h3>No flashy promises</h3><p>No "save up to" claims. We run the numbers on your own bill, before and after, with every line included.</p><small>What you save depends on your usage and on the deal you have now.</small></div>
+    </div>
+  </div>
+</section>
+) : (
 <section class="s" style={stile}>
   <div class="wrap">
     <div class="k">Le regole del gioco</div>
@@ -15,3 +29,4 @@ const { stile } = Astro.props;
     </div>
   </div>
 </section>
+)}

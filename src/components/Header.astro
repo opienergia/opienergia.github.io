@@ -6,8 +6,9 @@ const { lang = 'it', altroLink } = Astro.props;
 const voci = menu[lang];
 // La pagina 404 viene servita a indirizzi qualsiasi: il selettore lingua porta alla home.
 const percorso = Astro.url.pathname.startsWith('/404') ? '/' : Astro.url.pathname;
+// Senza gemella il selettore porta alla home dell'altra lingua.
 const linkIt = lang === 'it' ? percorso : (altroLink ?? '/');
-const linkEn = lang === 'en' ? percorso : (altroLink ?? '/#english');
+const linkEn = lang === 'en' ? percorso : (altroLink ?? '/en/');
 const home = lang === 'en' ? '/en/' : '/';
 ---
 <div class="top"><div class="wrap">

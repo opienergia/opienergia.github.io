@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TestataPagina from '../../components/TestataPagina.astro';
+import Finale from '../../components/Finale.astro';
+import { site } from '../../data/site';
+const aggiornata = '7 December 2026';
+---
+<Layout
+  lang="en"
+  title="Cookies | Opi Energia"
+  description="The Opi Energia website uses no profiling cookies, no analytics and no content from other websites. That is why there is no cookie banner."
+>
+  <TestataPagina lang="en" k="Cookies" testo="You won't find a cookie banner on this website, because it doesn't need one. Here is why." whatsapp={false} invia={false}>
+    Cookies
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <article class="articolo">
+        <h2>What the website uses</h2>
+        <p>The website sets no profiling cookies, uses no analytics tools and stores nothing in your browser. Fonts, images and code are all served from our own address, with no maps, videos or other content loaded from outside websites.</p>
+        <p>The menu and the form for sending your bill work without cookies. When you use the form, what you type is sent only when you press the send button, as explained in the <a href="/en/privacy/">privacy notice</a>.</p>
+
+        <h2>Why there is no banner</h2>
+        <p>Under the rules of the Italian data protection authority, a banner and consent are needed only for cookies that are not strictly technical, such as profiling cookies or analytics that identify visitors. There are none here, so there is nothing to accept or refuse.</p>
+
+        <h2>Links to other websites</h2>
+        <p>The WhatsApp button, the link to the ARERA offers portal and other external links take you to websites we don't run, with their own cookie rules. Nothing from them is loaded until you open them.</p>
+
+        <h2>Questions</h2>
+        <p>If anything is unclear, write to <a href={`mailto:${site.email}`}>{site.email}</a>. Last updated {aggiornata}.</p>
+      </article>
+    </div>
+  </section>
+
+  <Finale lang="en" />
+</Layout>

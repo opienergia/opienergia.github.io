@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TestataPagina from '../components/TestataPagina.astro';
+import Finale from '../components/Finale.astro';
+import { site } from '../data/site';
+const aggiornata = '7 dicembre 2026';
+---
+<Layout
+  title="Cookie | Opi Energia"
+  description="Il sito di Opi Energia non usa cookie di profilazione, non usa statistiche e non carica contenuti da altri siti. Per questo non trovi nessun banner."
+>
+  <TestataPagina k="Cookie" testo="Su questo sito non trovi il banner dei cookie perché non ce n'è bisogno. Qui spieghiamo il motivo." whatsapp={false} invia={false}>
+    Cookie
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <article class="articolo">
+        <h2>Cosa usa il sito</h2>
+        <p>Il sito non installa cookie di profilazione, non usa strumenti di statistica e non salva nulla nel tuo browser. Caratteri, immagini e codice sono serviti dal nostro stesso indirizzo, senza mappe, video o altri contenuti caricati da siti esterni.</p>
+        <p>Il menu e il modulo per mandare la bolletta funzionano senza cookie. Quando usi il modulo, i dati che scrivi vengono inviati solo nel momento in cui premi il pulsante di invio, come spiegato nell'<a href="/privacy/">informativa privacy</a>.</p>
+
+        <h2>Perché non c'è il banner</h2>
+        <p>Le regole del Garante per la protezione dei dati personali chiedono il banner e il consenso solo per i cookie che non sono tecnici, come quelli di profilazione o le statistiche che identificano chi visita il sito. Qui non ce ne sono, quindi non c'è nulla da accettare o rifiutare.</p>
+
+        <h2>Link verso altri siti</h2>
+        <p>Il pulsante di WhatsApp, il link al Portale Offerte di ARERA e gli altri collegamenti esterni ti portano su siti che non gestiamo noi, con le loro regole sui cookie. Non vengono caricati finché non li apri.</p>
+
+        <h2>Domande</h2>
+        <p>Per qualsiasi dubbio scrivi a <a href={`mailto:${site.email}`}>{site.email}</a>. Ultimo aggiornamento il {aggiornata}.</p>
+      </article>
+    </div>
+  </section>
+
+  <Finale />
+</Layout>

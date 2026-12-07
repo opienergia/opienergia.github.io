@@ -25,6 +25,7 @@ export const site = {
     sedeLegale: 'Viale Giacomo Matteotti 25, 18100 Imperia',
     piva: '01670770088',
     rea: 'IM-209138', // dalla visura del 26/08/2025
+    pec: 'puntonoleggio@arubapec.it',
   },
 
   // URL della web app Apps Script del modulo bolletta (fase 4). Vuoto = modulo non attivo.

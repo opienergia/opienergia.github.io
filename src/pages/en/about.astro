@@ -1,0 +1,72 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TestataPagina from '../../components/TestataPagina.astro';
+import Foto from '../../components/Foto.astro';
+import Persona from '../../components/Persona.astro';
+import RegoleDelGioco from '../../components/RegoleDelGioco.astro';
+import Finale from '../../components/Finale.astro';
+import { site } from '../../data/site';
+import fotoLorenzoFabio from '../../assets/foto/lorenzo-e-fabio.jpg';
+import fotoImperia from '../../assets/foto/imperia-scorcio.jpg';
+---
+<Layout
+  lang="en"
+  title="About us | Opi Energia, Imperia"
+  description="Opi Energia is Lorenzo and Fabio Operti, a small office in Imperia. We read electricity and gas bills for families, condominiums and businesses on the Riviera, and Lorenzo answers in English."
+>
+  <TestataPagina lang="en" k="About us" testo="Opi Energia is an office in Imperia, not a call centre. We read electricity and gas bills for families, condominiums and businesses on the Riviera, and when you write to us you always talk to a person." whatsapp={false} invia={false}>
+    Two people, one office in Imperia, <span class="hl">one number</span> that answers.
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap duo">
+      <div class="foto-duo">
+        <Foto src={fotoLorenzoFabio} alt="Lorenzo and Fabio Operti in the Opi Energia office" widths={[500, 900, 1300]} sizes="(max-width: 900px) 100vw, 540px" />
+      </div>
+      <div class="prosa">
+        <div class="k">Our story</div>
+        <h2>Lorenzo and Fabio Operti.</h2>
+        <p style="margin-top:22px">Fabio has worked with families and businesses in Imperia for many years. Lorenzo, his son, has been advising on electricity and gas for three years. He reads the bills, runs the numbers and follows each contract until the new supply is active.</p>
+        <p>We keep it simple. First we explain the bill, then we tell you what we would do in your place. If the deal you have is already good, we say so plainly.</p>
+        <p>Lorenzo speaks fluent English, so owners who live abroad get the same service as our neighbours in Imperia, by WhatsApp, email or a call.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s split">
+    <div class="wrap">
+      <div>
+        <div class="k">How we work</div>
+        <h2>What you can expect from us.</h2>
+      </div>
+      <ul class="spunte">
+        <li>A reply within the day, Monday to Friday</li>
+        <li>The numbers worked out on your own bill, every line included</li>
+        <li>Paperwork followed by us until the new supply is active</li>
+        <li>A message before your offer expires</li>
+        <li>English and Italian, remotely too</li>
+      </ul>
+    </div>
+  </section>
+
+  <Persona lang="en" k="Your contact" titolo="When you write, Lorenzo answers." testo="On WhatsApp, on the phone or by email, I am the one who replies, and I follow your contract from start to finish. If you are in Imperia, come and see us at the office, ideally after booking an appointment." />
+
+  <section class="s">
+    <div class="wrap">
+      <div class="k">Where we are</div>
+      <h2>In the centre of Imperia.</h2>
+      <div class="contatti">
+        <div class="o"><h3>Office</h3><p>{site.sede.via}, {site.sede.cap} {site.sede.citta}, Italy</p><p>{site.orari.en[0]}<br>{site.orari.en[1]}</p></div>
+        <div class="o"><h3>Phone and WhatsApp</h3><p><a href={site.telefonoLink}>+39 {site.telefono}</a></p><p>For a bill, the fastest way is a photo on WhatsApp.</p></div>
+        <div class="o"><h3>Email</h3><p><a href={`mailto:${site.email}`}>{site.email}</a></p><p>You can also send us the PDF of the bill.</p></div>
+      </div>
+      <div class="foto-larga">
+        <Foto src={fotoImperia} alt="A view of Imperia by the sea" widths={[600, 1200, 1800]} sizes="(max-width: 1240px) 100vw, 1176px" />
+      </div>
+    </div>
+  </section>
+
+  <RegoleDelGioco lang="en" stile="padding-top:0" />
+
+  <Finale lang="en" />
+</Layout>

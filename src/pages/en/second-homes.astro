@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TestataPagina from '../../components/TestataPagina.astro';
+import Foto from '../../components/Foto.astro';
+import RegoleDelGioco from '../../components/RegoleDelGioco.astro';
+import Faq from '../../components/Faq.astro';
+import Finale from '../../components/Finale.astro';
+import fotoImperia from '../../assets/foto/imperia-scorcio.jpg';
+---
+<Layout
+  lang="en"
+  title="Energy bills for your holiday home on the Italian Riviera | Opi Energia"
+  description="Holiday home empty for months and the bills keep coming? We check fixed fees and meter power on your Italian electricity and gas bills and handle everything remotely, in English."
+>
+  <TestataPagina lang="en" k="Second homes" testo="A seaside home that is empty from October to May uses very little energy, yet the bills keep arriving. The reason is almost always the fixed fees and the power of the meter. We go through them with you, remotely and in English.">
+    The house is closed. The&nbsp;bill&nbsp;<span class="hl">isn't</span>.
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="k">What we look at</div>
+      <h2>In a second home, different items matter.</h2>
+      <div class="guardiamo">
+        <div class="g"><div class="num" aria-hidden="true">01</div><h3>Fixed fees</h3><p>A fixed fee of 15.00 €/month is 180 € a year, even with the house closed. When you use little energy, this weighs more than the energy price, and it varies a lot from one offer to another.</p></div>
+        <div class="g"><div class="num" aria-hidden="true">02</div><h3>Meter power</h3><p>Part of the bill depends on the kW of your meter, not on what you use. If you spend two months a year in the house, a lower power is sometimes enough. We tell you whether it makes sense and what the change costs.</p></div>
+        <div class="g"><div class="num" aria-hidden="true">03</div><h3>Gas</h3><p>If gas is only used for cooking or hot water, its fixed fee can cost more than the gas itself. We look at whether to keep it, and on which terms.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s split">
+    <div class="wrap">
+      <div>
+        <div class="k">Non-residents</div>
+        <h2>Why a second home costs more.</h2>
+      </div>
+      <div class="prosa">
+        <p>If the house is not your registered residence in Italy, some network charges and system costs are higher than for a main home. They are set by ARERA, the Italian energy regulator, and they are the same with every supplier, so nobody can give you a discount on them.</p>
+        <p>What you can choose is the supplier's part of the bill, which means the energy price and the supplier's fixed fee. That is where we work, comparing the offers of the suppliers we partner with against your real usage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="riquadro duo">
+        <div>
+          <div class="k">From abroad</div>
+          <h2>Living in London, Munich or Stockholm?</h2>
+          <p class="lead">You don't need to come to the office. Send us the bill on WhatsApp or by email, sign the contract online, and we handle the paperwork from Imperia.</p>
+        </div>
+        <ul class="spunte">
+          <li>Your bill checked on WhatsApp or by email, in English</li>
+          <li>Contract signed remotely</li>
+          <li>Transfer of name (voltura) for houses you have bought or inherited</li>
+          <li>A reminder before your offer expires</li>
+        </ul>
+      </div>
+      <div class="foto-larga">
+        <Foto src={fotoImperia} alt="A view of Imperia by the sea" widths={[600, 1200, 1800]} sizes="(max-width: 1240px) 100vw, 1176px" />
+      </div>
+    </div>
+  </section>
+
+  <RegoleDelGioco lang="en" />
+
+  <Faq
+    lang="en"
+    titolo="What holiday home owners ask us."
+    domande={[
+      ['Should I switch the electricity off in winter?', 'Closing the meter costs money, and reopening it costs again. It is almost always cheaper to keep it active with a power level and an offer suited to a house you use little.'],
+      ['I bought the house and the bills are still in the old owner\'s name. What now?', 'You need a voltura, which moves the contract to your name. We tell you which documents are needed and follow it for you.'],
+      ['Do I need an Italian tax code?', 'Yes. Every energy contract in Italy needs the holder\'s codice fiscale. If you bought or inherited the house you almost certainly have one already.'],
+      ['Can I pay from a bank account outside Italy?', 'Most suppliers accept direct debit from an account in the euro payments area (SEPA). Tell us where your account is and we check before you sign.'],
+    ]}
+  />
+
+  <Finale lang="en" />
+</Layout>

@@ -1,8 +1,11 @@
 ---
 // La bolletta disegnata della pagina D, con le tre note gialle.
+// In inglese le voci restano in italiano (sono quelle che lo straniero trova sulla sua bolletta), le note sono in inglese.
+interface Props { lang?: 'it' | 'en' }
+const en = Astro.props.lang === 'en';
 ---
 <div class="bill-wrap" aria-hidden="true">
-  <div class="bill"><span class="es">Bolletta di esempio</span>
+  <div class="bill"><span class="es">{en ? 'Sample Italian bill' : 'Bolletta di esempio'}</span>
     <div class="h"><div class="logo-f"></div><small>Bolletta luce · ottobre</small></div>
     <small>Totale da pagare</small>
     <div class="tot">148,60 €</div>
@@ -18,7 +21,17 @@
       <div class="row"><span>Imposte e IVA</span><b>17,40 €</b></div>
     </div>
   </div>
-  <div class="nota n1">Il prezzo vero<small>con perdite e dispacciamento</small></div>
-  <div class="nota n2">Quota fissa alta<small>pesa anche se consumi poco</small></div>
-  <div class="nota n3">Scadenza offerta<small>dopo, il prezzo può salire</small></div>
+  {en ? (
+    <>
+      <div class="nota n1">The real price<small>with losses and balancing</small></div>
+      <div class="nota n2">High fixed fee<small>paid even when empty</small></div>
+      <div class="nota n3">Offer end date<small>then the price can go up</small></div>
+    </>
+  ) : (
+    <>
+      <div class="nota n1">Il prezzo vero<small>con perdite e dispacciamento</small></div>
+      <div class="nota n2">Quota fissa alta<small>pesa anche se consumi poco</small></div>
+      <div class="nota n3">Scadenza offerta<small>dopo, il prezzo può salire</small></div>
+    </>
+  )}
 </div>

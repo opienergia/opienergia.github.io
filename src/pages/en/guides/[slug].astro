@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import TestataPagina from '../../../components/TestataPagina.astro';
+import Finale from '../../../components/Finale.astro';
+
+export async function getStaticPaths() {
+  const guide = await getCollection('guide', (g) => g.data.lang === 'en' && !g.data.draft);
+  return guide.map((g) => ({ params: { slug: g.id.replace(/^en\//, '') }, props: { guida: g } }));
+}
+
+const { guida } = Astro.props;
+const { Content } = await render(guida);
+const data = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome' });
+const aggiornata = guida.data.updatedDate ?? guida.data.pubDate;
+---
+<Layout lang="en" title={`${guida.data.title} | Opi Energia`} description={guida.data.description}>
+  <TestataPagina lang="en" k="Guide" testo={guida.data.description} whatsapp={false} invia={false} classe="guida">
+    {guida.data.title}
+    <p slot="dopo" class="meta">By Opi Energia · updated {data(aggiornata)}</p>
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <article class="articolo" lang="en">
+        <Content />
+        <a class="indietro" href="/en/">Back to the home page</a>
+      </article>
+    </div>
+  </section>
+
+  <Finale lang="en" titolo="Want us to look at your bill?" testo="Send us a photo of the first page. We reply within the day, Monday to Friday, with the numbers worked out, in English." />
+</Layout>

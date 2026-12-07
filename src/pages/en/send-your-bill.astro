@@ -1,0 +1,74 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TestataPagina from '../../components/TestataPagina.astro';
+import Faq from '../../components/Faq.astro';
+import Finale from '../../components/Finale.astro';
+import { site } from '../../data/site';
+---
+<Layout
+  lang="en"
+  title="Send your bill | Opi Energia, Imperia"
+  description="Send us your Italian electricity or gas bill on WhatsApp, by email or through the form. We reply within the day with the numbers worked out, in English. Free and with no obligation."
+>
+  <TestataPagina lang="en" k="Send your bill" testo="A photo of the first page is enough to start. We reply within the day, Monday to Friday, with what you really pay and whether there is a better option.">
+    You send the bill, we <span class="hl">do the maths</span>.
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="k">Three ways</div>
+      <h2>Pick the one that suits you.</h2>
+      <div class="contatti">
+        <div class="o y"><h3>WhatsApp</h3><p>The quickest. Take a photo of the first page and send it to <a href={site.telefonoLink}>+39 {site.telefono}</a>.</p></div>
+        <div class="o"><h3>Form</h3><p>Further down this page you can upload the PDF or photos of the bill, with your name and phone number.</p></div>
+        <div class="o"><h3>Email</h3><p>Write to <a href={`mailto:${site.email}`}>{site.email}</a> with the bill attached and tell us how you prefer to be contacted.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s split">
+    <div class="wrap">
+      <div>
+        <div class="k">What we need</div>
+        <h2>Which pages to photograph.</h2>
+      </div>
+      <div>
+        <div class="prosa">
+          <p>The first page is usually enough. If your bill also has the pages with the cost breakdown and the yearly usage summary, send those too and the numbers will be more precise. Don't worry if it is all in Italian, that is our job.</p>
+        </div>
+        <ul class="spunte">
+          <li>Name of the supplier and of the offer</li>
+          <li>POD code for electricity, PDR code for gas</li>
+          <li>Usage over the last 12 months</li>
+          <li>Cost breakdown, if there is one</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap duo">
+      <div>
+        <div class="k">Next</div>
+        <h2>What happens after you write.</h2>
+      </div>
+      <div class="prosa">
+        <p>We read the bill and send you what you are really paying, line by line, in English. If we find a better offer among the suppliers we work with, we show you the numbers before and after.</p>
+        <p>If your deal is already good, we tell you and that is it. We won't call you ten times and we never pass your number on to anyone.</p>
+      </div>
+    </div>
+  </section>
+
+  <Faq
+    lang="en"
+    titolo="Before you send it."
+    domande={[
+      ['Is it really free?', 'Yes. If you decide to switch, the supplier you sign with pays us. Otherwise you owe us nothing.'],
+      ['Am I committing to anything?', 'No. Sending the bill does not commit you to anything. You decide after seeing the numbers.'],
+      ['Can I send electricity and gas together?', 'Yes, even for different houses. We look at them one by one.'],
+      ['Who sees my bill?', 'Only us. We use it to work out the numbers and get back to you. The details are in our privacy notice.'],
+    ]}
+  />
+
+  <Finale lang="en" titolo="Ready? Send it now." testo="On WhatsApp or with the form here. We reply within the day, Monday to Friday." />
+</Layout>
