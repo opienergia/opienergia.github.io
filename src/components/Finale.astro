@@ -1,0 +1,57 @@
+---
+// Riquadro finale blu notte: WhatsApp a sinistra, modulo bolletta a destra.
+// Il modulo qui sotto e la versione inattiva (rimanda a WhatsApp): quando e pronto
+// ModuloBolletta.astro (fase 4) prende il suo posto.
+import IconaWhatsApp from './IconaWhatsApp.astro';
+import { linkWhatsApp, testiWhatsApp } from '../data/site';
+interface Props {
+  titolo?: string;
+  testo?: string;
+}
+const {
+  titolo = 'Hai la bolletta sotto mano? Bastano due minuti.',
+  testo = 'Fai una foto alla prima pagina e mandacela. Ti rispondiamo in giornata, dal lunedì al venerdì.',
+} = Astro.props;
+const wa = linkWhatsApp(testiWhatsApp.it);
+---
+<section class="finale-s" id="invia">
+  <div class="wrap">
+    <div class="finale">
+      <div>
+        <h2>{titolo}</h2>
+        <p>{testo}</p>
+        <a class="btn btn-verde" href={wa}><IconaWhatsApp />Scrivi a Lorenzo su WhatsApp</a>
+      </div>
+      <form class="modulo" id="modulo-bolletta" novalidate>
+        <h3>Oppure caricala qui</h3>
+        <label for="m-nome">Nome</label><input id="m-nome" name="nome" autocomplete="name" placeholder="Come ti chiami">
+        <label for="m-tel">Telefono</label><input id="m-tel" name="telefono" type="tel" autocomplete="tel" placeholder="Per richiamarti">
+        <label for="m-file">Bolletta</label>
+        <label class="drop" for="m-file"><b>Scegli il file</b> o trascinalo qui<br><small>PDF o foto, basta la prima pagina</small></label>
+        <input id="m-file" name="file" type="file" accept=".pdf,image/*" multiple hidden>
+        <button type="submit">Invia la bolletta</button>
+        <p class="avviso" role="status">Il caricamento dal sito si attiva nei prossimi giorni. Per ora mandala su WhatsApp, ci vuole un attimo: <a href={wa}>apri WhatsApp</a>.</p>
+        <p class="legal">I dati e la bolletta sono trattati da Punto Noleggio (marchio Opi Energia) solo per analizzarla e ricontattarti. Informativa privacy</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Modulo: finche non e collegato all'Apps Script rimanda a WhatsApp
+  const modulo = document.getElementById('modulo-bolletta') as HTMLFormElement | null;
+  const file = document.getElementById('m-file') as HTMLInputElement | null;
+  const drop = modulo?.querySelector('.drop');
+  file?.addEventListener('change', () => {
+    if (!drop || !file.files?.length) return;
+    const b = document.createElement('b');
+    b.textContent = file.files.length === 1 ? file.files[0].name : `${file.files.length} file scelti`;
+    const s = document.createElement('small');
+    s.textContent = 'Tocca per cambiare';
+    drop.replaceChildren(b, document.createElement('br'), s);
+  });
+  modulo?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    modulo.querySelector('.avviso')?.classList.add('on');
+  });
+</script>

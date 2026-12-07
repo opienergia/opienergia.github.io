@@ -1,0 +1,29 @@
+---
+// Domande frequenti in schede. I testi di default sono quelli della home.
+interface Props {
+  k?: string;
+  titolo?: string;
+  domande?: [string, string][];
+  stile?: string;
+}
+const {
+  k = 'Domande',
+  titolo = 'Le paure più comuni, una per una.',
+  domande = [
+    ['Resto senza luce durante il cambio?', 'No, mai. Cambia solo chi ti manda la bolletta, la rete e il contatore restano gli stessi.'],
+    ['Devo disdire il vecchio contratto?', 'No. La disdetta la manda il nuovo fornitore, tu non devi scrivere a nessuno.'],
+    ['Quanto ci vuole?', 'Di solito tra uno e due mesi dalla firma. Nel frattempo resti con il fornitore di prima.'],
+    ['Posso cambiare idea?', 'Sì. Hai 14 giorni per ripensarci, e poi puoi sempre cambiare di nuovo fornitore.'],
+  ],
+  stile = 'padding-top:0',
+} = Astro.props;
+---
+<section class="s" style={stile}>
+  <div class="wrap">
+    <div class="k">{k}</div>
+    <h2>{titolo}</h2>
+    <div class="faq">
+      {domande.map(([d, r]) => <div class="f"><h3>{d}</h3><p>{r}</p></div>)}
+    </div>
+  </div>
+</section>

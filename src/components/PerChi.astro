@@ -1,0 +1,85 @@
+---
+// Schede "Per chi" della home: un pannello per tipo di cliente, con il link alla sua pagina.
+const perChi = [
+  {
+    id: 'famiglie', tab: 'Famiglie', titolo: 'Per la casa dove vivi', href: '/famiglie/', vai: 'Luce e gas per la famiglia',
+    punti: [
+      'Controllo di luce e gas insieme, anche con fornitori diversi',
+      'Se sei ancora con Servizio Elettrico Nazionale, ti spieghiamo cosa cambia dopo il 31 marzo 2027, quando finisce il Servizio a tutele graduali (fonte ARERA)',
+      'Volture, subentri e traslochi seguiti da noi',
+      'Un messaggio quando la tua offerta sta per scadere',
+    ],
+  },
+  {
+    id: 'seconde-case', tab: 'Seconde case', titolo: 'Per la casa al mare', href: '/seconde-case/', vai: 'Bollette della seconda casa',
+    punti: [
+      'Guardiamo soprattutto le quote fisse, che si pagano anche a casa chiusa',
+      'Potenza del contatore giusta per come usi davvero la casa',
+      "Tutto a distanza, su WhatsApp o per email, anche dall'estero",
+      'We speak English: seguiamo anche i proprietari stranieri',
+    ],
+  },
+  {
+    id: 'condomini', tab: 'Condomini', titolo: 'Per gli amministratori', href: '/condomini/', vai: 'Luce e gas del condominio',
+    punti: [
+      'Luce delle parti comuni, ascensore, autoclave, riscaldamento centralizzato',
+      'Un riepilogo chiaro per ogni condominio, da portare in assemblea',
+      'Pratiche e cambi seguiti da noi, senza lavoro in più per lo studio',
+      'Un solo referente per tutti i tuoi stabili',
+    ],
+  },
+  {
+    id: 'imprese', tab: 'Imprese', titolo: 'Per negozi, uffici e aziende', href: '/imprese/', vai: "Energia per l'attività",
+    punti: [
+      'Controllo di potenza, fasce orarie e penali per energia reattiva',
+      'Più utenze, anche in comuni diversi, lette insieme',
+      'Prezzo fisso o variabile spiegato con i tuoi consumi, non a parole',
+      "Ti avvisiamo prima che l'offerta scada",
+    ],
+  },
+];
+---
+<section class="s split" id="per-chi">
+  <div class="wrap">
+    <div>
+      <div class="k">Per chi</div>
+      <h2>Ogni bolletta ha la sua storia.</h2>
+      <p class="lead">Una famiglia, una casa al mare vuota da ottobre a maggio, un condominio, un ristorante. Cambiano le voci che contano, e cambia quello che controlliamo.</p>
+      <div class="tabs" role="tablist" aria-label="Per chi">
+        {perChi.map((p, i) => (
+          <button class={i === 0 ? 'tab on' : 'tab'} type="button" role="tab" id={`tab-${p.id}`} aria-controls={`pan-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{p.tab}</button>
+        ))}
+      </div>
+    </div>
+    <div class="pannello">
+      {perChi.map((p, i) => (
+        <div class={i === 0 ? 'pan on' : 'pan'} role="tabpanel" id={`pan-${p.id}`} aria-labelledby={`tab-${p.id}`}>
+          <h3>{p.titolo}</h3>
+          <ul>{p.punti.map((t) => <li>{t}</li>)}</ul>
+          <a class="vai" href={p.href}>{p.vai}</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const schede = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab[role="tab"]'));
+  const pannelli = Array.from(document.querySelectorAll<HTMLElement>('.pan[role="tabpanel"]'));
+  function mostra(i: number, fuoco = false) {
+    schede.forEach((s, j) => {
+      s.classList.toggle('on', i === j);
+      s.setAttribute('aria-selected', String(i === j));
+      s.tabIndex = i === j ? 0 : -1;
+    });
+    pannelli.forEach((p, j) => p.classList.toggle('on', i === j));
+    if (fuoco) schede[i].focus();
+  }
+  schede.forEach((s, i) => {
+    s.addEventListener('click', () => mostra(i));
+    s.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') mostra((i + 1) % schede.length, true);
+      if (e.key === 'ArrowLeft') mostra((i - 1 + schede.length) % schede.length, true);
+    });
+  });
+</script>

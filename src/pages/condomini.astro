@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TestataPagina from '../components/TestataPagina.astro';
+import PassiComeFunziona from '../components/PassiComeFunziona.astro';
+import RegoleDelGioco from '../components/RegoleDelGioco.astro';
+import Faq from '../components/Faq.astro';
+import Finale from '../components/Finale.astro';
+---
+<Layout
+  title="Luce e gas del condominio a Imperia | Opi Energia"
+  description="Per gli amministratori di condominio: analisi delle utenze di luce e gas delle parti comuni, un riepilogo da portare in assemblea e pratiche seguite da noi."
+>
+  <TestataPagina k="Condomini" testo="Luce delle scale, ascensore, autoclave, riscaldamento centralizzato. Leggiamo le utenze dei tuoi stabili, prepariamo un riepilogo chiaro e, se l'assemblea decide di cambiare, seguiamo noi le pratiche.">
+    Le utenze del condominio, senza <span class="hl">lavoro in più</span> per lo studio.
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="k">Cosa guardiamo</div>
+      <h2>Le voci che pesano nelle parti comuni.</h2>
+      <div class="guardiamo">
+        <div class="g"><div class="num" aria-hidden="true">01</div><h3>Potenza e consumi</h3><p>Ascensore e autoclave chiedono potenza anche se consumano poco. Controlliamo che la potenza del contatore sia quella che serve davvero.</p></div>
+        <div class="g"><div class="num" aria-hidden="true">02</div><h3>Prezzo e scadenze</h3><p>Molti condomini hanno contratti fermi da anni. Ti diciamo il prezzo effettivo in €/kWh e la data in cui l'offerta finisce.</p></div>
+        <div class="g"><div class="num" aria-hidden="true">03</div><h3>Il riscaldamento</h3><p>Con il gas centralizzato le cifre sono alte e ogni dettaglio conta. Guardiamo prezzo, quote fisse e scaglioni di consumo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s split">
+    <div class="wrap">
+      <div>
+        <div class="k">Per l'assemblea</div>
+        <h2>Un foglio chiaro per ogni stabile.</h2>
+      </div>
+      <div class="prosa">
+        <p>Per ogni condominio ti prepariamo un riepilogo con quanto si paga oggi, quanto si pagherebbe con l'offerta che proponiamo e cosa cambia voce per voce. Lo puoi portare in assemblea così com'è.</p>
+        <p>Se si decide di cambiare, ci servono la bolletta, l'IBAN del condominio e il documento dell'amministratore. Moduli, invio e controllo dell'attivazione li facciamo noi.</p>
+      </div>
+    </div>
+  </section>
+
+  <PassiComeFunziona
+    k="Come lavoriamo"
+    titolo="Lo studio ci manda le bollette, il resto è nostro."
+    passi={[
+      ['Ci mandi le bollette', 'Anche di più stabili insieme, su WhatsApp, per email o dal modulo qui sotto.'],
+      ['Ti diamo i riepiloghi', 'Uno per condominio, con i conti fatti sulle bollette vere, da portare in assemblea.'],
+      ['Seguiamo le pratiche', "Contratti, disdette e attivazioni li seguiamo noi. Ti avvisiamo quando l'offerta sta per scadere."],
+    ]}
+    stile="padding-top:120px"
+  />
+
+  <RegoleDelGioco stile="padding-top:0" />
+
+  <Faq
+    titolo="Le domande degli amministratori."
+    domande={[
+      ['Si interrompe la corrente durante il cambio?', 'No. Ascensore e autoclave non si fermano mai, cambia solo chi manda la bolletta.'],
+      ['Serve una delibera?', "Dipende dal regolamento e dall'importo. Il riepilogo che prepariamo serve proprio a far decidere l'assemblea con i numeri davanti."],
+      ['Avete un costo per lo studio?', 'No. Se il condominio cambia, ci paga il fornitore con cui si attiva il contratto.'],
+      ['Seguite stabili fuori Imperia?', 'Sì, in tutta la provincia e anche fuori. Il lavoro si fa quasi tutto a distanza.'],
+    ]}
+  />
+
+  <Finale titolo="Hai le bollette dei tuoi condomini? Partiamo da una." testo="Mandaci la bolletta di uno stabile. Ti rispondiamo in giornata, dal lunedì al venerdì." />
+</Layout>

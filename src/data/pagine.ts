@@ -3,12 +3,12 @@ export type Voce = { testo: string; href: string | null };
 
 export const menu: Record<'it' | 'en', Voce[]> = {
   it: [
-    { testo: 'Come funziona', href: '/#come' },
-    { testo: 'Famiglie', href: '/#per-chi' },
-    { testo: 'Imprese', href: '/#per-chi' },
-    { testo: 'Condomini', href: '/#per-chi' },
-    { testo: 'Guide', href: null },
-    { testo: 'Chi siamo', href: '/#chi-risponde' },
+    { testo: 'Famiglie', href: '/famiglie/' },
+    { testo: 'Seconde case', href: '/seconde-case/' },
+    { testo: 'Condomini', href: '/condomini/' },
+    { testo: 'Imprese', href: '/imprese/' },
+    { testo: 'Guide', href: '/guide/' },
+    { testo: 'Chi siamo', href: '/chi-siamo/' },
   ],
   en: [],
 };
@@ -16,18 +16,20 @@ export const menu: Record<'it' | 'en', Voce[]> = {
 export const piede = {
   it: {
     perChi: [
-      { testo: 'Famiglie', href: '/#per-chi' },
-      { testo: 'Seconde case', href: '/#per-chi' },
-      { testo: 'Condomini', href: '/#per-chi' },
-      { testo: 'Imprese', href: '/#per-chi' },
+      { testo: 'Famiglie', href: '/famiglie/' },
+      { testo: 'Seconde case', href: '/seconde-case/' },
+      { testo: 'Condomini', href: '/condomini/' },
+      { testo: 'Imprese', href: '/imprese/' },
     ] as Voce[],
     utili: [
-      { testo: 'Guide', href: null },
+      { testo: 'Guide', href: '/guide/' },
+      { testo: 'Manda la bolletta', href: '/manda-la-bolletta/' },
+      { testo: 'Chi siamo', href: '/chi-siamo/' },
       { testo: 'Privacy', href: null },
       { testo: 'Cookie', href: null },
     ] as Voce[],
   },
 };
 
-// Pagina gemella nell'altra lingua (per il selettore lingua e hreflang). Si completa nelle fasi 3 e 6.
+// Pagina gemella nell'altra lingua (per il selettore lingua e hreflang). Si completa nella fase 6.
 export const gemelle: Record<string, string> = {};

@@ -1,0 +1,17 @@
+---
+// "Le regole del gioco": come veniamo pagati, quali fornitori confrontiamo, niente promesse.
+import { site } from '../data/site';
+interface Props { stile?: string }
+const { stile } = Astro.props;
+---
+<section class="s" style={stile}>
+  <div class="wrap">
+    <div class="k">Le regole del gioco</div>
+    <h2>Tre cose che ti diciamo <span class="hl">subito</span>.</h2>
+    <div class="onesta">
+      <div class="o y"><h3>Non paghi niente</h3><p>Se decidi di cambiare, ci paga il fornitore con cui attivi il contratto. Se non cambi, non ci devi nulla.</p></div>
+      <div class="o"><h3>Non confrontiamo tutto il mercato</h3><p>Lavoriamo con alcuni fornitori, tra cui AGN Energia ed eVISO. Per un confronto generale c'è il <a href={site.portaleArera} rel="noopener" target="_blank">Portale Offerte di ARERA</a>.</p></div>
+      <div class="o"><h3>Niente promesse a effetto</h3><p>Niente "risparmi fino a". Ti facciamo i conti sulla tua bolletta, prima e dopo, con tutte le voci.</p><small>Il risparmio dipende dai consumi e dall'offerta di partenza.</small></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TestataPagina from '../components/TestataPagina.astro';
+import Foto from '../components/Foto.astro';
+import Persona from '../components/Persona.astro';
+import RegoleDelGioco from '../components/RegoleDelGioco.astro';
+import Finale from '../components/Finale.astro';
+import { site } from '../data/site';
+import fotoLorenzoFabio from '../assets/foto/lorenzo-e-fabio.jpg';
+import fotoImperia from '../assets/foto/imperia-scorcio.jpg';
+---
+<Layout
+  title="Chi siamo | Opi Energia, Imperia"
+  description="Opi Energia sono Lorenzo e Fabio Operti, a Imperia. Leggiamo bollette di luce e gas per famiglie, condomini e aziende della Riviera e rispondiamo di persona."
+>
+  <TestataPagina k="Chi siamo" testo="Opi Energia è un ufficio a Imperia, non un call center. Leggiamo bollette di luce e gas di famiglie, condomini e aziende della Riviera, e chi ci scrive parla sempre con una persona." whatsapp={false} invia={false}>
+    Due persone, un ufficio a Imperia, <span class="hl">un numero</span> che risponde.
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap duo">
+      <div class="foto-duo">
+        <Foto src={fotoLorenzoFabio} alt="Lorenzo e Fabio Operti nell'ufficio di Opi Energia" widths={[500, 900, 1300]} sizes="(max-width: 900px) 100vw, 540px" />
+      </div>
+      <div class="prosa">
+        <div class="k">La nostra storia</div>
+        <h2>Lorenzo e Fabio Operti.</h2>
+        <p style="margin-top:22px">Fabio lavora da molti anni con le famiglie e le aziende di Imperia. Lorenzo, suo figlio, da tre anni fa il consulente per luce e gas. Legge le bollette, fa i conti e segue le pratiche fino all'attivazione.</p>
+        <p>Abbiamo scelto un modo di lavorare semplice. Prima spieghiamo la bolletta, poi diciamo cosa faremmo noi al tuo posto, e se l'offerta che hai va già bene lo diciamo senza giri di parole.</p>
+        <p>Se ci conoscevi come PuntOemme Energia o come Punto Servizi, siamo sempre noi, con lo stesso numero di WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s split">
+    <div class="wrap">
+      <div>
+        <div class="k">Come lavoriamo</div>
+        <h2>Quello che puoi aspettarti da noi.</h2>
+      </div>
+      <ul class="spunte">
+        <li>Risposta in giornata, dal lunedì al venerdì</li>
+        <li>I conti fatti sulla tua bolletta, con tutte le voci</li>
+        <li>Le pratiche seguite da noi fino all'attivazione</li>
+        <li>Un messaggio prima che la tua offerta scada</li>
+        <li>Italiano e inglese, anche a distanza</li>
+      </ul>
+    </div>
+  </section>
+
+  <Persona k="Il tuo riferimento" titolo="Quando scrivi, risponde Lorenzo." testo="Su WhatsApp, al telefono o per email ti rispondo io, e la tua pratica la seguo dall'inizio alla fine. Se passi in ufficio a Imperia ci vediamo di persona, meglio se prendiamo appuntamento prima." />
+
+  <section class="s">
+    <div class="wrap">
+      <div class="k">Dove siamo</div>
+      <h2>In centro a Imperia.</h2>
+      <div class="contatti">
+        <div class="o"><h3>Ufficio</h3><p>{site.sede.via}, {site.sede.cap} {site.sede.citta}</p><p>{site.orari.it[0]}<br>{site.orari.it[1]}</p></div>
+        <div class="o"><h3>Telefono e WhatsApp</h3><p><a href={site.telefonoLink}>{site.telefono}</a></p><p>Per la bolletta il modo più veloce è una foto su WhatsApp.</p></div>
+        <div class="o"><h3>Email</h3><p><a href={`mailto:${site.email}`}>{site.email}</a></p><p>Puoi mandarci anche il PDF della bolletta.</p></div>
+      </div>
+      <div class="foto-larga">
+        <Foto src={fotoImperia} alt="Uno scorcio di Imperia sul mare" widths={[600, 1200, 1800]} sizes="(max-width: 1240px) 100vw, 1176px" />
+      </div>
+    </div>
+  </section>
+
+  <RegoleDelGioco stile="padding-top:0" />
+
+  <Finale />
+</Layout>

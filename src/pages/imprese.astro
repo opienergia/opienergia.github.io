@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TestataPagina from '../components/TestataPagina.astro';
+import PassiComeFunziona from '../components/PassiComeFunziona.astro';
+import RegoleDelGioco from '../components/RegoleDelGioco.astro';
+import Faq from '../components/Faq.astro';
+import Finale from '../components/Finale.astro';
+---
+<Layout
+  title="Luce e gas per negozi, uffici e aziende a Imperia | Opi Energia"
+  description="Analisi delle bollette di luce e gas per attività e aziende: potenza, fasce orarie, energia reattiva, prezzo fisso o variabile. Facciamo tutto noi, a Imperia."
+>
+  <TestataPagina k="Imprese" testo="Negozi, ristoranti, uffici, laboratori. Leggiamo le bollette della tua attività, anche più utenze in comuni diversi, e ti diciamo dove si spende troppo. Se decidi di cambiare, facciamo tutto noi.">
+    Tu pensi all'attività, alle bollette <span class="hl">pensiamo noi</span>.
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="k">Cosa guardiamo</div>
+      <h2>Nelle bollette di un'attività ci sono voci in più.</h2>
+      <div class="guardiamo">
+        <div class="g"><div class="num" aria-hidden="true">01</div><h3>Potenza e reattiva</h3><p>Una potenza troppo alta si paga ogni mese. Le penali per energia reattiva arrivano quando l'impianto lavora male, e spesso nessuno se ne accorge.</p></div>
+        <div class="g"><div class="num" aria-hidden="true">02</div><h3>Fasce orarie</h3><p>Un bar che lavora di mattina e un ristorante che lavora la sera consumano in fasce diverse. Per questo guardiamo anche in che ore consumi.</p></div>
+        <div class="g"><div class="num" aria-hidden="true">03</div><h3>Fisso o variabile</h3><p>Ti mostriamo con i tuoi consumi cosa avresti pagato con un prezzo fisso e con uno legato al PUN Index GME. Poi scegli tu quanto rischio vuoi.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s split">
+    <div class="wrap">
+      <div>
+        <div class="k">Facciamo tutto noi</div>
+        <h2>Nessuna pratica sulla tua scrivania.</h2>
+      </div>
+      <div class="prosa">
+        <p>Raccogliamo noi i dati dalle bollette, compiliamo i contratti e li seguiamo fino all'attivazione. A te chiediamo una firma e il documento del legale rappresentante.</p>
+        <p>Se hai più punti vendita o più sedi, li leggiamo insieme e ti diamo un riepilogo unico. E ti avvisiamo prima che le offerte scadano, così non ti trovi un prezzo nuovo in bolletta senza saperlo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap duo">
+      <div>
+        <div class="k">Chi seguiamo</div>
+        <h2>Attività di ogni dimensione, in provincia di Imperia.</h2>
+      </div>
+      <ul class="spunte">
+        <li>Negozi e botteghe</li>
+        <li>Bar, ristoranti e strutture ricettive</li>
+        <li>Uffici e studi professionali</li>
+        <li>Laboratori, officine e magazzini</li>
+        <li>Aziende agricole e serre</li>
+      </ul>
+    </div>
+  </section>
+
+  <PassiComeFunziona stile="padding-top:0" />
+
+  <RegoleDelGioco stile="padding-top:0" />
+
+  <Faq
+    titolo="Le domande dei titolari."
+    domande={[
+      ["L'attività si ferma durante il cambio?", 'No. La corrente e il gas non si interrompono, cambia solo chi manda la bolletta.'],
+      ['Ci sono penali se cambio fornitore?', 'Alcuni contratti per le aziende prevedono una durata minima. Leggiamo prima le condizioni del tuo contratto e te lo diciamo.'],
+      ['Ogni quanto arriva la bolletta?', 'Per le attività di solito ogni mese. Ti diciamo prima come funziona con il fornitore che proponiamo.'],
+      ['Seguite anche aziende fuori provincia?', 'Sì. Il lavoro si fa quasi tutto a distanza, con un referente unico.'],
+    ]}
+  />
+
+  <Finale />
+</Layout>

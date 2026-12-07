@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TestataPagina from '../components/TestataPagina.astro';
+import Foto from '../components/Foto.astro';
+import RegoleDelGioco from '../components/RegoleDelGioco.astro';
+import Faq from '../components/Faq.astro';
+import Finale from '../components/Finale.astro';
+import { linkWhatsApp, testiWhatsApp } from '../data/site';
+import fotoImperia from '../assets/foto/imperia-scorcio.jpg';
+---
+<Layout
+  title="Bollette della seconda casa in Riviera | Opi Energia"
+  description="Casa al mare vuota per mesi e bollette che arrivano lo stesso? Guardiamo quote fisse e potenza del contatore e seguiamo tutto a distanza, anche in inglese."
+>
+  <TestataPagina k="Seconde case" testo="Una casa al mare vuota da ottobre a maggio consuma poco, ma la bolletta arriva lo stesso. Quasi sempre il motivo sono le quote fisse e la potenza del contatore. Le guardiamo con te, a distanza.">
+    La casa è chiusa, la&nbsp;bolletta&nbsp;<span class="hl">no</span>.
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="k">Cosa guardiamo</div>
+      <h2>In una seconda casa contano voci diverse.</h2>
+      <div class="guardiamo">
+        <div class="g"><div class="num" aria-hidden="true">01</div><h3>Le quote fisse</h3><p>15,00 €/mese di quota fissa sono 180 € l'anno anche con la casa chiusa. Con pochi consumi questa voce pesa più del prezzo dell'energia, e cambia molto da un'offerta all'altra.</p></div>
+        <div class="g"><div class="num" aria-hidden="true">02</div><h3>La potenza</h3><p>Una parte della bolletta dipende dai kW del contatore, non dai consumi. Se la casa la usi due mesi l'anno, a volte basta una potenza più bassa. Ti diciamo se ha senso e quanto costa cambiarla.</p></div>
+        <div class="g"><div class="num" aria-hidden="true">03</div><h3>Il gas</h3><p>Se in casa c'è il gas solo per la cucina o per l'acqua calda, la quota fissa del gas può costare più del gas che usi. Valutiamo con te se tenerlo, e come.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s split">
+    <div class="wrap">
+      <div>
+        <div class="k">Non residenti</div>
+        <h2>Perché la seconda casa costa di più.</h2>
+      </div>
+      <div class="prosa">
+        <p>Dove non hai la residenza, alcune quote di rete e oneri sono più alte che nella prima casa. Sono decise da ARERA e sono uguali con qualsiasi fornitore, quindi su quelle nessuno ti può fare sconti.</p>
+        <p>Quello che si può scegliere è la parte del fornitore, cioè il prezzo dell'energia e la sua quota fissa. È lì che lavoriamo, mettendo a confronto le offerte dei fornitori con cui collaboriamo sui tuoi consumi veri.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="riquadro duo">
+        <div>
+          <div class="k">A distanza</div>
+          <h2>Vivi a Milano, a Torino o all'estero?</h2>
+          <p class="lead">Non serve passare in ufficio. Ci mandi la bolletta su WhatsApp o per email, firmi il contratto online e le pratiche le seguiamo noi da Imperia.</p>
+        </div>
+        <ul class="spunte">
+          <li>Analisi della bolletta su WhatsApp o per email</li>
+          <li>Firma del contratto a distanza</li>
+          <li>Volture per case ereditate o appena comprate</li>
+          <li>Un avviso prima che la tua offerta scada</li>
+        </ul>
+      </div>
+      <div class="foto-larga">
+        <Foto src={fotoImperia} alt="Uno scorcio di Imperia sul mare" widths={[600, 1200, 1800]} sizes="(max-width: 1240px) 100vw, 1176px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="s" style="padding-top:0" id="english" lang="en">
+    <div class="wrap">
+      <div class="eng">
+        <div>
+          <div class="k">English spoken</div>
+          <h2>Own a home on the Riviera? We speak English.</h2>
+          <p>Lorenzo speaks fluent English and is happy to help foreign owners of holiday homes in the province of Imperia. Send a photo of your bill and he will explain it in plain English.</p>
+          <a class="btn btn-nv" href={linkWhatsApp(testiWhatsApp.en)}>Message Lorenzo on WhatsApp</a>
+        </div>
+        <ul>
+          <li>Fixed fees you pay even when the house is empty</li>
+          <li>Contract signed online, wherever you live</li>
+          <li>Transfers of name handled for you</li>
+          <li>A reminder before your offer expires</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <RegoleDelGioco />
+
+  <Faq
+    titolo="Le domande di chi ha casa al mare."
+    domande={[
+      ['Conviene staccare la luce in inverno?', 'Chiudere il contatore costa, e riaprirlo costa di nuovo. Quasi sempre conviene tenerlo attivo con una potenza e un\'offerta adatte a una casa poco usata.'],
+      ['La casa era dei miei genitori, cosa devo fare?', 'Serve una voltura, cioè mettere la bolletta a tuo nome. Ti diciamo quali documenti servono e la seguiamo noi.'],
+      ['Posso fare tutto senza venire a Imperia?', 'Sì. Analisi, contratto e pratiche si fanno a distanza. Se passi in Riviera, ci vediamo volentieri in ufficio.'],
+      ['Ho anche la casa dove vivo, la guardate?', 'Certo, anche se è fuori dalla Liguria. Possiamo guardare tutte le tue bollette insieme.'],
+    ]}
+  />
+
+  <Finale />
+</Layout>

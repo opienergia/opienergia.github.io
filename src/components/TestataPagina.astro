@@ -1,0 +1,29 @@
+---
+// Apertura blu notte delle pagine interne: occhiello, titolo (con slot per l'evidenziatore), testo, pulsanti.
+import IconaWhatsApp from './IconaWhatsApp.astro';
+import { linkWhatsApp, testiWhatsApp } from '../data/site';
+interface Props {
+  k: string;
+  testo: string;
+  whatsapp?: boolean;
+  invia?: boolean;
+  classe?: string;
+}
+const { k, testo, whatsapp = true, invia = true, classe } = Astro.props;
+---
+<section class:list={['hero hero-p', classe]}>
+  <div class="wrap">
+    <div>
+      <div class="k k-hero">{k}</div>
+      <h1><slot /></h1>
+      <p>{testo}</p>
+      {(whatsapp || invia) && (
+        <div class="cta">
+          {whatsapp && <a class="btn btn-y" href={linkWhatsApp(testiWhatsApp.it)}><IconaWhatsApp />Manda la bolletta su WhatsApp</a>}
+          {invia && <a class="btn btn-o" href="#invia">Caricala dal sito</a>}
+        </div>
+      )}
+      <slot name="dopo" />
+    </div>
+  </div>
+</section>

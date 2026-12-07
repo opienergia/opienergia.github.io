@@ -1,0 +1,33 @@
+---
+// Riquadro blu notte con la foto di Lorenzo: "Chi risponde".
+import Foto from './Foto.astro';
+import { site } from '../data/site';
+import fotoLorenzo from '../assets/foto/lorenzo-ufficio.jpg';
+interface Props {
+  id?: string;
+  k?: string;
+  titolo?: string;
+  testo?: string;
+}
+const {
+  id = 'chi-risponde',
+  k = 'Chi risponde',
+  titolo = 'Lorenzo, non un call center.',
+  testo = "Da tre anni leggo bollette di famiglie e aziende della Riviera. Opi Energia siamo io e Fabio Operti, a Imperia. Quando ci scrivi su WhatsApp ti rispondo io, e se un'offerta non ti conviene sono il primo a dirtelo. Parlo inglese fluente, quindi seguo volentieri anche chi ha casa in Riviera e vive all'estero.",
+} = Astro.props;
+---
+<section class="s" style="padding-bottom:0" id={id}>
+  <div class="persona">
+    <div class="wrap">
+      <div class="ritratto">
+        <Foto src={fotoLorenzo} alt="Lorenzo Operti nell'ufficio di Opi Energia a Imperia" widths={[340, 680, 900]} sizes="(max-width: 900px) 100vw, 340px" />
+      </div>
+      <div>
+        <div class="k" style="color:var(--giallo)">{k}</div>
+        <h2>{titolo}</h2>
+        <p>{testo}</p>
+        <span class="tag">📍 {site.sede.via}, {site.sede.citta} · meglio su appuntamento</span>
+      </div>
+    </div>
+  </div>
+</section>

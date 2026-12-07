@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Indirizzo provvisorio su GitHub Pages. Al passaggio a opienergia.it (fase 8) diventa 'https://opienergia.it'.
+// Dominio collegato il 07/12/2026 (DNS Aruba verso GitHub Pages).
 export default defineConfig({
-  site: 'https://opienergia.github.io',
+  site: 'https://opienergia.it',
   trailingSlash: 'always',
   i18n: {
     defaultLocale: 'it',

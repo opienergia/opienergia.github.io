@@ -1,58 +1,17 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import IconaWhatsApp from '../components/IconaWhatsApp.astro';
-import { site, linkWhatsApp, testiWhatsApp } from '../data/site';
-import fotoLorenzo from '../assets/foto/lorenzo-ufficio.jpg';
+import Bolletta from '../components/Bolletta.astro';
+import PassiComeFunziona from '../components/PassiComeFunziona.astro';
+import PerChi from '../components/PerChi.astro';
+import Persona from '../components/Persona.astro';
+import RegoleDelGioco from '../components/RegoleDelGioco.astro';
+import Faq from '../components/Faq.astro';
+import Finale from '../components/Finale.astro';
+import { linkWhatsApp, testiWhatsApp } from '../data/site';
 
 const wa = linkWhatsApp(testiWhatsApp.it);
 const waEn = linkWhatsApp(testiWhatsApp.en);
-
-const perChi = [
-  {
-    id: 'famiglie', tab: 'Famiglie', titolo: 'Per la casa dove vivi',
-    punti: [
-      'Controllo di luce e gas insieme, anche con fornitori diversi',
-      'Se sei ancora con Servizio Elettrico Nazionale, ti spieghiamo cosa cambia dopo il 31 marzo 2027, quando finisce il Servizio a tutele graduali (fonte ARERA)',
-      'Volture, subentri e traslochi seguiti da noi',
-      'Un messaggio quando la tua offerta sta per scadere',
-    ],
-  },
-  {
-    id: 'seconde-case', tab: 'Seconde case', titolo: 'Per la casa al mare',
-    punti: [
-      'Guardiamo soprattutto le quote fisse, che si pagano anche a casa chiusa',
-      'Potenza del contatore giusta per come usi davvero la casa',
-      "Tutto a distanza, su WhatsApp o per email, anche dall'estero",
-      'We speak English: seguiamo anche i proprietari stranieri',
-    ],
-  },
-  {
-    id: 'condomini', tab: 'Condomini', titolo: 'Per gli amministratori',
-    punti: [
-      'Luce delle parti comuni, ascensore, autoclave, riscaldamento centralizzato',
-      'Un riepilogo chiaro per ogni condominio, da portare in assemblea',
-      'Pratiche e cambi seguiti da noi, senza lavoro in più per lo studio',
-      'Un solo referente per tutti i tuoi stabili',
-    ],
-  },
-  {
-    id: 'imprese', tab: 'Imprese', titolo: 'Per negozi, uffici e aziende',
-    punti: [
-      'Controllo di potenza, fasce orarie e penali per energia reattiva',
-      'Più utenze, anche in comuni diversi, lette insieme',
-      'Prezzo fisso o variabile spiegato con i tuoi consumi, non a parole',
-      "Ti avvisiamo prima che l'offerta scada",
-    ],
-  },
-];
-
-const faq = [
-  ['Resto senza luce durante il cambio?', 'No, mai. Cambia solo chi ti manda la bolletta, la rete e il contatore restano gli stessi.'],
-  ['Devo disdire il vecchio contratto?', 'No. La disdetta la manda il nuovo fornitore, tu non devi scrivere a nessuno.'],
-  ['Quanto ci vuole?', 'Di solito tra uno e due mesi dalla firma. Nel frattempo resti con il fornitore di prima.'],
-  ['Posso cambiare idea?', 'Sì. Hai 14 giorni per ripensarci, e poi puoi sempre cambiare di nuovo fornitore.'],
-];
 ---
 <Layout
   title="Opi Energia | Ti spieghiamo la bolletta di luce e gas, a Imperia"
@@ -69,27 +28,7 @@ const faq = [
         </div>
         <ul class="rassicura"><li>Gratis</li><li>Senza impegno</li><li>Basta una foto della prima pagina</li></ul>
       </div>
-      <div class="bill-wrap" aria-hidden="true">
-        <div class="bill"><span class="es">Bolletta di esempio</span>
-          <div class="h"><div class="logo-f"></div><small>Bolletta luce · ottobre</small></div>
-          <small>Totale da pagare</small>
-          <div class="tot">148,60 €</div>
-          <div class="bar" style="width:80%"></div><div class="bar" style="width:55%"></div>
-          <div style="margin-top:14px">
-            <div class="row"><span>Spesa per la materia energia</span><b>79,30 €</b></div>
-            <div class="row"><span>Prezzo energia</span><b>0,1931 €/kWh</b></div>
-            <div class="row"><span>Quota fissa vendita</span><b>15,00 €/mese</b></div>
-            <div class="row"><span>Trasporto e gestione contatore</span><b>27,10 €</b></div>
-            <div class="row"><span>Oneri di sistema</span><b>9,80 €</b></div>
-            <div class="row"><span>Potenza impegnata</span><b>4,5 kW</b></div>
-            <div class="row"><span>Offerta valida fino al</span><b>31/01/2027</b></div>
-            <div class="row"><span>Imposte e IVA</span><b>17,40 €</b></div>
-          </div>
-        </div>
-        <div class="nota n1">Il prezzo vero<small>con perdite e dispacciamento</small></div>
-        <div class="nota n2">Quota fissa alta<small>pesa anche se consumi poco</small></div>
-        <div class="nota n3">Scadenza offerta<small>dopo, il prezzo può salire</small></div>
-      </div>
+      <Bolletta />
     </div>
   </section>
 
@@ -107,56 +46,11 @@ const faq = [
     </div>
   </section>
 
-  <section class="s" style="padding-top:0" id="come">
-    <div class="wrap">
-      <div class="k">Come funziona</div>
-      <h2>Tre passaggi, e la fatica è nostra.</h2>
-      <ol class="passi">
-        <li class="passo"><h3>Ci mandi la bolletta</h3><p>Una foto della prima pagina su WhatsApp, oppure il PDF dal modulo qui sotto.</p></li>
-        <li class="passo"><h3>Ti scriviamo i conti</h3><p>In giornata ti diciamo quanto paghi davvero e se c'è di meglio. Se va già bene, te lo diciamo e finisce lì.</p></li>
-        <li class="passo"><h3>Se ti conviene, facciamo tutto noi</h3><p>Contratto, disdetta e pratiche li seguiamo noi. Tu firmi e continui a pagare la bolletta come prima.</p></li>
-      </ol>
-    </div>
-  </section>
+  <PassiComeFunziona />
 
-  <section class="s split" id="per-chi">
-    <div class="wrap">
-      <div>
-        <div class="k">Per chi</div>
-        <h2>Ogni bolletta ha la sua storia.</h2>
-        <p class="lead">Una famiglia, una casa al mare vuota da ottobre a maggio, un condominio, un ristorante. Cambiano le voci che contano, e cambia quello che controlliamo.</p>
-        <div class="tabs" role="tablist" aria-label="Per chi">
-          {perChi.map((p, i) => (
-            <button class={i === 0 ? 'tab on' : 'tab'} type="button" role="tab" id={`tab-${p.id}`} aria-controls={`pan-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{p.tab}</button>
-          ))}
-        </div>
-      </div>
-      <div class="pannello">
-        {perChi.map((p, i) => (
-          <div class={i === 0 ? 'pan on' : 'pan'} role="tabpanel" id={`pan-${p.id}`} aria-labelledby={`tab-${p.id}`}>
-            <h3>{p.titolo}</h3>
-            <ul>{p.punti.map((t) => <li>{t}</li>)}</ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <PerChi />
 
-  <section class="s" style="padding-bottom:0" id="chi-risponde">
-    <div class="persona">
-      <div class="wrap">
-        <div class="ritratto">
-          <Image src={fotoLorenzo} alt="Lorenzo Operti nell'ufficio di Opi Energia a Imperia" widths={[340, 680, 900]} sizes="(max-width: 900px) 100vw, 340px" />
-        </div>
-        <div>
-          <div class="k" style="color:var(--giallo)">Chi risponde</div>
-          <h2>Lorenzo, non un call center.</h2>
-          <p>Da tre anni leggo bollette di famiglie e aziende della Riviera. Opi Energia siamo io e Fabio Operti, a Imperia. Quando ci scrivi su WhatsApp ti rispondo io, e se un'offerta non ti conviene sono il primo a dirtelo. Parlo inglese fluente, quindi seguo volentieri anche chi ha casa in Riviera e vive all'estero.</p>
-          <span class="tag">📍 {site.sede.via}, {site.sede.citta} · meglio su appuntamento</span>
-        </div>
-      </div>
-    </div>
-  </section>
+  <Persona />
 
   <section class="s" style="padding-bottom:0" id="english" lang="en">
     <div class="wrap">
@@ -177,87 +71,9 @@ const faq = [
     </div>
   </section>
 
-  <section class="s">
-    <div class="wrap">
-      <div class="k">Le regole del gioco</div>
-      <h2>Tre cose che ti diciamo <span class="hl">subito</span>.</h2>
-      <div class="onesta">
-        <div class="o y"><h3>Non paghi niente</h3><p>Se decidi di cambiare, ci paga il fornitore con cui attivi il contratto. Se non cambi, non ci devi nulla.</p></div>
-        <div class="o"><h3>Non confrontiamo tutto il mercato</h3><p>Lavoriamo con alcuni fornitori, tra cui AGN Energia ed eVISO. Per un confronto generale c'è il <a href={site.portaleArera} rel="noopener" target="_blank">Portale Offerte di ARERA</a>.</p></div>
-        <div class="o"><h3>Niente promesse a effetto</h3><p>Niente "risparmi fino a". Ti facciamo i conti sulla tua bolletta, prima e dopo, con tutte le voci.</p><small>Il risparmio dipende dai consumi e dall'offerta di partenza.</small></div>
-      </div>
-    </div>
-  </section>
+  <RegoleDelGioco />
 
-  <section class="s" style="padding-top:0">
-    <div class="wrap">
-      <div class="k">Domande</div>
-      <h2>Le paure più comuni, una per una.</h2>
-      <div class="faq">
-        {faq.map(([d, r]) => <div class="f"><h3>{d}</h3><p>{r}</p></div>)}
-      </div>
-    </div>
-  </section>
+  <Faq />
 
-  <section class="finale-s" id="invia">
-    <div class="wrap">
-      <div class="finale">
-        <div>
-          <h2>Hai la bolletta sotto mano? Bastano due minuti.</h2>
-          <p>Fai una foto alla prima pagina e mandacela. Ti rispondiamo in giornata, dal lunedì al venerdì.</p>
-          <a class="btn btn-verde" href={wa}><IconaWhatsApp />Scrivi a Lorenzo su WhatsApp</a>
-        </div>
-        <form class="modulo" id="modulo-bolletta" novalidate>
-          <h3>Oppure caricala qui</h3>
-          <label for="m-nome">Nome</label><input id="m-nome" name="nome" autocomplete="name" placeholder="Come ti chiami">
-          <label for="m-tel">Telefono</label><input id="m-tel" name="telefono" type="tel" autocomplete="tel" placeholder="Per richiamarti">
-          <label for="m-file">Bolletta</label>
-          <label class="drop" for="m-file"><b>Scegli il file</b> o trascinalo qui<br><small>PDF o foto, basta la prima pagina</small></label>
-          <input id="m-file" name="file" type="file" accept=".pdf,image/*" multiple hidden>
-          <button type="submit">Invia la bolletta</button>
-          <p class="avviso" role="status">Il caricamento dal sito si attiva nei prossimi giorni. Per ora mandala su WhatsApp, ci vuole un attimo: <a href={wa}>apri WhatsApp</a>.</p>
-          <p class="legal">I dati e la bolletta sono trattati da Punto Noleggio (marchio Opi Energia) solo per analizzarla e ricontattarti. Informativa privacy</p>
-        </form>
-      </div>
-    </div>
-  </section>
+  <Finale />
 </Layout>
-
-<script>
-  // Schede "Per chi"
-  const schede = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab[role="tab"]'));
-  const pannelli = Array.from(document.querySelectorAll<HTMLElement>('.pan[role="tabpanel"]'));
-  function mostra(i: number, fuoco = false) {
-    schede.forEach((s, j) => {
-      s.classList.toggle('on', i === j);
-      s.setAttribute('aria-selected', String(i === j));
-      s.tabIndex = i === j ? 0 : -1;
-    });
-    pannelli.forEach((p, j) => p.classList.toggle('on', i === j));
-    if (fuoco) schede[i].focus();
-  }
-  schede.forEach((s, i) => {
-    s.addEventListener('click', () => mostra(i));
-    s.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') mostra((i + 1) % schede.length, true);
-      if (e.key === 'ArrowLeft') mostra((i - 1 + schede.length) % schede.length, true);
-    });
-  });
-
-  // Modulo: finche non e collegato all'Apps Script rimanda a WhatsApp
-  const modulo = document.getElementById('modulo-bolletta') as HTMLFormElement | null;
-  const file = document.getElementById('m-file') as HTMLInputElement | null;
-  const drop = modulo?.querySelector('.drop');
-  file?.addEventListener('change', () => {
-    if (!drop || !file.files?.length) return;
-    const b = document.createElement('b');
-    b.textContent = file.files.length === 1 ? file.files[0].name : `${file.files.length} file scelti`;
-    const s = document.createElement('small');
-    s.textContent = 'Tocca per cambiare';
-    drop.replaceChildren(b, document.createElement('br'), s);
-  });
-  modulo?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    modulo.querySelector('.avviso')?.classList.add('on');
-  });
-</script>

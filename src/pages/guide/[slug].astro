@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import TestataPagina from '../../components/TestataPagina.astro';
+import Finale from '../../components/Finale.astro';
+
+export async function getStaticPaths() {
+  const guide = await getCollection('guide', (g) => g.data.lang === 'it' && !g.data.draft);
+  return guide.map((g) => ({ params: { slug: g.id.replace(/^it\//, '') }, props: { guida: g } }));
+}
+
+const { guida } = Astro.props;
+const { Content } = await render(guida);
+const data = (d: Date) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome' });
+const aggiornata = guida.data.updatedDate ?? guida.data.pubDate;
+---
+<Layout title={`${guida.data.title} | Opi Energia`} description={guida.data.description}>
+  <TestataPagina k={`Guida · ${guida.data.category}`} testo={guida.data.description} whatsapp={false} invia={false} classe="guida">
+    {guida.data.title}
+    <p slot="dopo" class="meta">A cura di Opi Energia · aggiornata il {data(aggiornata)}</p>
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <article class="articolo">
+        <Content />
+        <a class="indietro" href="/guide/">Tutte le guide</a>
+      </article>
+    </div>
+  </section>
+
+  <Finale titolo="Vuoi che guardiamo la tua bolletta?" testo="Mandaci una foto della prima pagina. Ti rispondiamo in giornata, dal lunedì al venerdì, con i conti fatti." />
+</Layout>

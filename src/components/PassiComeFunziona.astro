@@ -1,0 +1,30 @@
+---
+// "Come funziona": tre passaggi. I testi di default sono quelli della home.
+interface Props {
+  id?: string;
+  k?: string;
+  titolo?: string;
+  passi?: [string, string][];
+  stile?: string;
+}
+const {
+  id = 'come',
+  k = 'Come funziona',
+  titolo = 'Tre passaggi, e la fatica è nostra.',
+  passi = [
+    ['Ci mandi la bolletta', 'Una foto della prima pagina su WhatsApp, oppure il PDF dal modulo qui sotto.'],
+    ['Ti scriviamo i conti', "In giornata ti diciamo quanto paghi davvero e se c'è di meglio. Se va già bene, te lo diciamo e finisce lì."],
+    ['Se ti conviene, facciamo tutto noi', 'Contratto, disdetta e pratiche li seguiamo noi. Tu firmi e continui a pagare la bolletta come prima.'],
+  ],
+  stile = 'padding-top:0',
+} = Astro.props;
+---
+<section class="s" style={stile} id={id}>
+  <div class="wrap">
+    <div class="k">{k}</div>
+    <h2>{titolo}</h2>
+    <ol class="passi">
+      {passi.map(([t, p]) => <li class="passo"><h3>{t}</h3><p>{p}</p></li>)}
+    </ol>
+  </div>
+</section>

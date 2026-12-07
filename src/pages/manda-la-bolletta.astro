@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TestataPagina from '../components/TestataPagina.astro';
+import Faq from '../components/Faq.astro';
+import Finale from '../components/Finale.astro';
+import { site } from '../data/site';
+---
+<Layout
+  title="Manda la bolletta | Opi Energia, Imperia"
+  description="Mandaci la bolletta di luce o gas su WhatsApp, per email o dal modulo. Ti rispondiamo in giornata con i conti fatti. Gratis e senza impegno."
+>
+  <TestataPagina k="Manda la bolletta" testo="Una foto della prima pagina basta per cominciare. Ti rispondiamo in giornata, dal lunedì al venerdì, con quanto paghi davvero e se c'è di meglio.">
+    Ci mandi la bolletta, noi ti <span class="hl">facciamo i conti</span>.
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="k">Tre modi</div>
+      <h2>Scegli quello più comodo.</h2>
+      <div class="contatti">
+        <div class="o y"><h3>WhatsApp</h3><p>Il modo più veloce. Fai una foto alla prima pagina e mandala al <a href={site.telefonoLink}>{site.telefono}</a>.</p></div>
+        <div class="o"><h3>Modulo</h3><p>Più sotto in questa pagina puoi caricare il PDF o le foto della bolletta, con nome e telefono.</p></div>
+        <div class="o"><h3>Email</h3><p>Scrivi a <a href={`mailto:${site.email}`}>{site.email}</a> con la bolletta in allegato e un numero per richiamarti.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s split">
+    <div class="wrap">
+      <div>
+        <div class="k">Cosa ci serve</div>
+        <h2>Quali pagine fotografare.</h2>
+      </div>
+      <div>
+        <div class="prosa">
+          <p>Di solito basta la prima pagina. Se nella bolletta ci sono anche le pagine con il dettaglio dei costi e il riepilogo dei consumi dell'anno, mandaci anche quelle, così i conti vengono più precisi.</p>
+        </div>
+        <ul class="spunte">
+          <li>Nome del fornitore e dell'offerta</li>
+          <li>Codice POD per la luce, PDR per il gas</li>
+          <li>Consumi degli ultimi 12 mesi</li>
+          <li>Dettaglio dei costi, se c'è</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap duo">
+      <div>
+        <div class="k">Dopo</div>
+        <h2>Cosa succede quando ci scrivi.</h2>
+      </div>
+      <div class="prosa">
+        <p>Leggiamo la bolletta e ti scriviamo quanto paghi davvero, voce per voce. Se troviamo un'offerta migliore tra quelle dei fornitori con cui lavoriamo, ti mostriamo i conti prima e dopo.</p>
+        <p>Se va già bene, te lo diciamo e finisce lì. Non ti chiamiamo dieci volte e non giriamo il tuo numero a nessuno.</p>
+      </div>
+    </div>
+  </section>
+
+  <Faq
+    titolo="Prima di mandarla."
+    domande={[
+      ['È davvero gratis?', 'Sì. Se decidi di cambiare ci paga il fornitore con cui attivi il contratto, altrimenti non ci devi nulla.'],
+      ['Mi impegno a qualcosa?', 'No. Mandare la bolletta non ti impegna a niente, decidi tu dopo aver visto i conti.'],
+      ['Posso mandare luce e gas insieme?', 'Sì, anche di case diverse. Le guardiamo una per una.'],
+      ['Chi vede la mia bolletta?', 'Solo noi, e la usiamo per fare i conti e ricontattarti.'],
+    ]}
+  />
+
+  <Finale titolo="Pronto? Mandala adesso." testo="Su WhatsApp o dal modulo qui accanto. Ti rispondiamo in giornata, dal lunedì al venerdì." />
+</Layout>

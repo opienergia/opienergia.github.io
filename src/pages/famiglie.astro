@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TestataPagina from '../components/TestataPagina.astro';
+import PassiComeFunziona from '../components/PassiComeFunziona.astro';
+import RegoleDelGioco from '../components/RegoleDelGioco.astro';
+import Faq from '../components/Faq.astro';
+import Finale from '../components/Finale.astro';
+---
+<Layout
+  title="Luce e gas per la famiglia a Imperia | Opi Energia"
+  description="Mandaci la bolletta di casa: controlliamo luce e gas insieme, ti diciamo quanto paghi davvero e seguiamo noi cambi, volture e traslochi. Gratis e senza impegno."
+>
+  <TestataPagina k="Famiglie" testo="Luce e gas di casa letti insieme, anche se hai due fornitori diversi. Ti diciamo quanto paghi davvero e, se c'è di meglio, ci pensiamo noi alle pratiche.">
+    La bolletta di casa, <span class="hl">spiegata</span> da una persona.
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="k">Cosa controlliamo</div>
+      <h2>Le voci che fanno la differenza in una casa.</h2>
+      <div class="guardiamo">
+        <div class="g"><div class="num" aria-hidden="true">01</div><h3>Il prezzo vero</h3><p>Al prezzo dell'offerta aggiungiamo perdite di rete e dispacciamento. Così confronti due numeri veri, in €/kWh, e non due prezzi da volantino.</p></div>
+        <div class="g"><div class="num" aria-hidden="true">02</div><h3>Le quote fisse</h3><p>Sono la parte della bolletta che paghi ogni mese, anche se consumi poco. In una casa con consumi bassi pesano più del prezzo dell'energia.</p></div>
+        <div class="g"><div class="num" aria-hidden="true">03</div><h3>La scadenza</h3><p>Se hai un prezzo fisso, ha una data di fine. Dopo, il fornitore può cambiare le condizioni. Ci segniamo la data e ti scriviamo prima.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s split">
+    <div class="wrap">
+      <div>
+        <div class="k">Servizio elettrico nazionale</div>
+        <h2>Sei ancora con il fornitore di sempre?</h2>
+      </div>
+      <div class="prosa">
+        <p>Molte famiglie di Imperia hanno ancora la luce con Servizio Elettrico Nazionale, o sono passate nel Servizio a tutele graduali senza averlo scelto. Il Servizio a tutele graduali finisce il 31 marzo 2027 (fonte ARERA).</p>
+        <p>Non c'è nessuna corsa da fare. Ti mostriamo quanto paghi oggi, cosa cambia dopo quella data e, se ti conviene restare dove sei, te lo diciamo. Chi ha più di 75 anni o ha diritto al bonus sociale ha regole sue, e le guardiamo con te.</p>
+        <p>Se vuoi capire meglio come funziona, c'è la <a href="/guide/mercato-libero-o-tutela/">guida su mercato libero e tutele</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap duo">
+      <div>
+        <div class="k">Oltre al cambio</div>
+        <h2>Le pratiche di casa le seguiamo noi.</h2>
+      </div>
+      <div>
+        <div class="prosa">
+          <p>Un trasloco, una casa ereditata, un contatore da riaprire. Sono pratiche con moduli e tempi diversi, e sbagliare richiesta fa perdere settimane. Ci dici cosa sta succedendo e ti diciamo quale pratica serve e quali documenti preparare.</p>
+        </div>
+        <ul class="spunte">
+          <li>Voltura, quando cambia l'intestatario della bolletta</li>
+          <li>Subentro, quando il contatore è stato chiuso</li>
+          <li>Cambio di potenza del contatore</li>
+          <li>Trasloco, con luce e gas nella casa nuova</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <PassiComeFunziona stile="padding-top:0" />
+
+  <RegoleDelGioco stile="padding-top:0" />
+
+  <Faq
+    titolo="Le domande che ci fanno le famiglie."
+    domande={[
+      ['Resto senza luce durante il cambio?', 'No, mai. Cambia solo chi ti manda la bolletta, la rete e il contatore restano gli stessi.'],
+      ['Devo disdire il vecchio contratto?', 'No. La disdetta la manda il nuovo fornitore, tu non devi scrivere a nessuno.'],
+      ['Posso mettere luce e gas con lo stesso fornitore?', 'Si può, ma non è obbligatorio. Guardiamo le due bollette separatamente e ti diciamo se conviene tenerle insieme o divise.'],
+      ['Cosa vi serve per iniziare?', 'Una foto della prima pagina della bolletta. Se poi decidi di cambiare, ti chiediamo un documento e il codice fiscale, e il resto lo compiliamo noi.'],
+    ]}
+  />
+
+  <Finale />
+</Layout>

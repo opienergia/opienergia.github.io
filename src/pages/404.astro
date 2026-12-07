@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TestataPagina from '../components/TestataPagina.astro';
+import Finale from '../components/Finale.astro';
+---
+<Layout
+  title="Pagina non trovata | Opi Energia"
+  description="La pagina che cercavi non c'è. Torna alla home di Opi Energia o mandaci la bolletta su WhatsApp."
+>
+  <TestataPagina k="Pagina non trovata" testo="Forse l'indirizzo è cambiato, o c'è un errore di battitura. Se cercavi le pagine del vecchio sito, adesso trovi tutto qui." whatsapp={false} invia={false}>
+    Questa pagina <span class="hl">non c'è</span>.
+    <div slot="dopo" class="cta">
+      <a class="btn btn-y" href="/">Vai alla home</a>
+      <a class="btn btn-o" href="/guide/">Leggi le guide</a>
+    </div>
+  </TestataPagina>
+
+  <Finale />
+</Layout>

@@ -7,7 +7,7 @@ export const site = {
   lancio: false,
 
   nome: 'Opi Energia',
-  url: 'https://opienergia.github.io',
+  url: 'https://opienergia.it',
 
   telefono: '351 647 1394',
   telefonoLink: 'tel:+393516471394',
@@ -21,10 +21,10 @@ export const site = {
   },
 
   legale: {
-    ragioneSociale: 'Punto Noleggio S.N.C.',
+    ragioneSociale: 'Punto Noleggio S.N.C. di Fabio Operti e Claudio Sparago',
     sedeLegale: 'Viale Giacomo Matteotti 25, 18100 Imperia',
     piva: '01670770088',
-    rea: '', // es. 'IM-123456', lo da Lorenzo
+    rea: 'IM-209138', // dalla visura del 26/08/2025
   },
 
   // URL della web app Apps Script del modulo bolletta (fase 4). Vuoto = modulo non attivo.

@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import TestataPagina from '../../components/TestataPagina.astro';
+import Finale from '../../components/Finale.astro';
+
+const guide = (await getCollection('guide', (g) => g.data.lang === 'it' && !g.data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const slug = (id: string) => id.replace(/^it\//, '');
+---
+<Layout
+  title="Guide su luce e gas: bollette, contratti, pratiche | Opi Energia"
+  description="Guide semplici per leggere la bolletta di luce e gas, capire mercato libero e tutele, scegliere tra prezzo fisso e variabile e fare volture e cambi di fornitore."
+>
+  <TestataPagina k="Guide" testo="Come si legge una bolletta, cosa cambia con la fine delle tutele, quale pratica serve quando cambi casa. Spiegato in parole semplici." whatsapp={false} invia={false}>
+    Luce e gas, <span class="hl">spiegati semplice</span>.
+  </TestataPagina>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="k">Tutte le guide</div>
+      <h2>Da leggere con la bolletta accanto.</h2>
+      <ul class="guide-lista">
+        {guide.map((g) => (
+          <li>
+            <a class="guida-card" href={`/guide/${slug(g.id)}/`}>
+              <span class="cat">{g.data.category}</span>
+              <h2>{g.data.title}</h2>
+              <p>{g.data.description}</p>
+              <span class="leggi">Leggi la guida</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Finale titolo="Preferisci che la leggiamo noi?" testo="Mandaci una foto della prima pagina della bolletta. Ti rispondiamo in giornata, dal lunedì al venerdì." />
+</Layout>
