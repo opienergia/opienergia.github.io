@@ -237,7 +237,7 @@ const id = `mb-${lang}`;
           nome, telefono, email,
           tipo: val('tipo'),
           lingua,
-          pagina: location.pathname,
+          pagina: location.pathname + location.search,
           website: val('website'),
           t: Date.now() - inizio,
           file: await Promise.all(pronti.map(async (p) => ({ nome: p.nome, tipo: p.tipo, dati: await leggiBase64(p.blob) }))),

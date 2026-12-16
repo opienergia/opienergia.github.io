@@ -9,8 +9,9 @@ interface Props {
   invia?: boolean;
   classe?: string;
   lang?: 'it' | 'en';
+  testoWa?: string; // messaggio WhatsApp gia scritto, se diverso da quello standard
 }
-const { k, testo, whatsapp = true, invia = true, classe, lang = 'it' } = Astro.props;
+const { k, testo, whatsapp = true, invia = true, classe, lang = 'it', testoWa } = Astro.props;
 const en = lang === 'en';
 ---
 <section class:list={['hero hero-p', classe]}>
@@ -21,7 +22,7 @@ const en = lang === 'en';
       <p>{testo}</p>
       {(whatsapp || invia) && (
         <div class="cta">
-          {whatsapp && <a class="btn btn-y" href={linkWhatsApp(testiWhatsApp[lang])}><IconaWhatsApp />{en ? 'Send your bill on WhatsApp' : 'Manda la bolletta su WhatsApp'}</a>}
+          {whatsapp && <a class="btn btn-y" href={linkWhatsApp(testoWa ?? testiWhatsApp[lang])}><IconaWhatsApp />{en ? 'Send your bill on WhatsApp' : 'Manda la bolletta su WhatsApp'}</a>}
           {invia && <a class="btn btn-o" href="#invia">{en ? 'Upload it here' : 'Caricala dal sito'}</a>}
         </div>
       )}

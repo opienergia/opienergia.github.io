@@ -8,8 +8,9 @@ interface Props {
   titolo?: string;
   testo?: string;
   lang?: 'it' | 'en';
+  testoWa?: string; // messaggio WhatsApp gia scritto, se diverso da quello standard
 }
-const { lang = 'it' } = Astro.props;
+const { lang = 'it', testoWa } = Astro.props;
 const en = lang === 'en';
 const {
   titolo = en ? 'Got your bill at hand? It takes two minutes.' : 'Hai la bolletta sotto mano? Bastano due minuti.',
@@ -17,7 +18,7 @@ const {
     ? 'Take a photo of the first page and send it to us. We reply within the day, Monday to Friday.'
     : 'Fai una foto alla prima pagina e mandacela. Ti rispondiamo in giornata, dal lunedì al venerdì.',
 } = Astro.props;
-const wa = linkWhatsApp(testiWhatsApp[lang]);
+const wa = linkWhatsApp(testoWa ?? testiWhatsApp[lang]);
 const t = en
   ? {
       wa: 'Message Lorenzo on WhatsApp', h3: 'Or upload it here', nome: 'Name', nomePh: 'Your name',

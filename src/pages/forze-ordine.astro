@@ -1,0 +1,153 @@
+---
+// Pagina della convenzione AGN Energia per le forze dell'ordine (campagna sindacati e associazioni, dicembre 2026).
+// Codice partner: ogni sigla riceve il collegamento /forze-ordine/?c=CODICE. Lo script in fondo legge il codice,
+// lo mostra nella testata e lo aggiunge al messaggio WhatsApp; il modulo lo manda con la pagina (pathname + search).
+// Le condizioni stanno solo in `condizioni` qui sotto: se AGN cambia l'offerta si cambia solo li.
+import Layout from '../layouts/Layout.astro';
+import TestataPagina from '../components/TestataPagina.astro';
+import PassiComeFunziona from '../components/PassiComeFunziona.astro';
+import RegoleDelGioco from '../components/RegoleDelGioco.astro';
+import Faq from '../components/Faq.astro';
+import Finale from '../components/Finale.astro';
+import { site } from '../data/site';
+
+// Spazio unificatore (\u00a0) tra numero e unita: sul telefono non vanno a capo separati.
+const condizioni = {
+  luce: '0,02\u00a0€/kWh',
+  gas: '0,10\u00a0€/Smc',
+  quota: '7,50\u00a0€/mese',
+};
+const testoWa = 'Ciao Lorenzo, ti scrivo per la convenzione luce e gas delle forze dell\'ordine';
+const corpi = ['Polizia di Stato', 'Arma dei Carabinieri', 'Guardia di Finanza', 'Polizia Penitenziaria', 'Polizia Locale'];
+---
+<Layout
+  title="Convenzione luce e gas per le forze dell'ordine | Opi Energia"
+  description={`Convenzione AGN Energia per le forze dell'ordine, in servizio e in congedo, e per i familiari: luce a PUN più ${condizioni.luce}, gas a PSV più ${condizioni.gas}, quota fissa di ${condizioni.quota}. Si attiva tramite Opi Energia, anche a distanza.`}
+>
+  <TestataPagina
+    k="Forze dell'ordine"
+    testo="AGN Energia ha riservato alle forze dell'ordine un'offerta luce e gas che non trovi sul suo sito. Si attiva solo tramite noi, anche a distanza, e la pratica la seguiamo noi dall'inizio alla fine."
+    testoWa={testoWa}
+  >
+    Una convenzione luce e gas <span class="hl">per chi porta la divisa</span>.
+    <p slot="dopo" class="codice" id="codice" hidden>Codice convenzione <b id="codice-testo"></b>, lo trovi già scritto nel messaggio WhatsApp.</p>
+  </TestataPagina>
+
+  <section class="s" id="condizioni">
+    <div class="wrap">
+      <div class="k">Le condizioni</div>
+      <h2>Il prezzo all'ingrosso del mese, più un margine fisso.</h2>
+      <div class="guardiamo">
+        <div class="g">
+          <div class="prezzo">PUN + {condizioni.luce}</div>
+          <h3>Luce</h3>
+          <p>Paghi l'energia al prezzo all'ingrosso del mese (PUN Index GME) più {condizioni.luce}. Energia elettrica da fonti rinnovabili.</p>
+        </div>
+        <div class="g">
+          <div class="prezzo">PSV + {condizioni.gas}</div>
+          <h3>Gas</h3>
+          <p>Il gas al prezzo all'ingrosso del mese al PSV, il mercato di riferimento italiano, più {condizioni.gas}.</p>
+        </div>
+        <div class="g">
+          <div class="prezzo">{condizioni.quota}</div>
+          <h3>Quota fissa</h3>
+          <p>Per ogni fornitura, sia per la luce sia per il gas. È la quota che paghi ogni mese, anche quando consumi poco.</p>
+        </div>
+      </div>
+      <div class="prosa avvertenza">
+        <p>È un prezzo variabile: segue il mercato ogni mese, in su e in giù. Le altre voci della bolletta, cioè trasporto, oneri di sistema e imposte, sono le stesse con qualunque fornitore. Sono condizioni più convenienti dell'offerta standard di AGN, non compaiono sul sito di AGN e si attivano solo tramite Opi Energia. Prima della firma ti mandiamo le condizioni tecnico economiche complete, con la loro data di validità.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s split">
+    <div class="wrap">
+      <div>
+        <div class="k">Chi può attivarla</div>
+        <h2>In servizio o in congedo, e i familiari.</h2>
+      </div>
+      <div>
+        <div class="prosa">
+          <p>La convenzione vale per chi è in servizio e per chi è in congedo, in tutti questi corpi.</p>
+        </div>
+        <ul class="spunte">
+          {corpi.map((c) => <li>{c}</li>)}
+        </ul>
+        <div class="prosa" style="margin-top:22px">
+          <p>Vale anche per i familiari stretti, anche se non vivono nella stessa casa. Se fai parte di un altro corpo, scrivici e verifichiamo con AGN.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PassiComeFunziona
+    stile=""
+    titolo="Tre passaggi, anche se abiti lontano da Imperia."
+    passi={[
+      ['Ci mandi la bolletta', 'Una foto della prima pagina su WhatsApp, oppure il PDF dal modulo qui sotto. Dicci anche in che corpo sei, o in che corpo è il tuo familiare.'],
+      ['Ti scriviamo i conti', "Ti diciamo quanto pagheresti con la convenzione rispetto a oggi, con tutte le voci. Se la tua offerta attuale va già bene, te lo diciamo e finisce lì."],
+      ['Se ti conviene, facciamo tutto noi', 'Contratto, disdetta del vecchio fornitore e pratiche le seguiamo noi, a distanza. La luce e il gas non si interrompono mai.'],
+    ]}
+  />
+
+  <RegoleDelGioco stile="padding-top:0" />
+
+  <section class="s split" id="sindacati">
+    <div class="wrap">
+      <div>
+        <div class="k">Sindacati e associazioni</div>
+        <h2>Volete farla conoscere ai vostri iscritti?</h2>
+      </div>
+      <div class="prosa">
+        <p>Vi prepariamo noi il testo per la newsletter, il sito o il gruppo degli iscritti. Ogni sigla ha il suo collegamento a questa pagina, con un codice, così sappiamo da dove arrivano le richieste e possiamo dirvi quanti iscritti l'hanno usata.</p>
+        <p>Per voi è gratuito e non comporta impegni. Scriveteci a <a href={`mailto:${site.email}`}>{site.email}</a> oppure chiamate il <a href={site.telefonoLink}>{site.telefono}</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <Faq
+    stile=""
+    titolo="Le domande che ci fanno più spesso."
+    domande={[
+      ['Devo essere iscritto a un sindacato?', 'No. La convenzione vale per chi fa parte delle forze dell\'ordine e per i familiari, iscritti o no. Il codice del sindacato ci dice solo da dove arrivi.'],
+      ['Abito fuori dalla Liguria, posso attivarla?', 'Sì. AGN Energia fornisce luce e gas in tutta Italia e noi seguiamo la pratica a distanza, senza che tu debba venire in ufficio.'],
+      ['Il prezzo è bloccato?', 'No, è variabile: ogni mese paghi il prezzo all\'ingrosso del mese, più il margine della convenzione, che invece resta sempre uguale.'],
+      ['Resto senza luce o senza gas durante il cambio?', 'No, mai. Cambia solo chi ti manda la bolletta, la rete e il contatore restano gli stessi.'],
+      ['Cosa vi serve per iniziare?', 'Una foto della prima pagina della bolletta. Se poi decidi di cambiare, ti diciamo quali documenti servono e il resto lo compiliamo noi.'],
+    ]}
+  />
+
+  <Finale
+    titolo="Hai la bolletta sotto mano? Ti facciamo i conti con la convenzione."
+    testo="Fai una foto alla prima pagina e mandacela. Ti rispondiamo in giornata, dal lunedì al venerdì."
+    testoWa={testoWa}
+  />
+</Layout>
+
+<style>
+  .prezzo{font-size:30px;font-weight:800;line-height:1.1;color:var(--notte);white-space:nowrap}
+  .avvertenza{margin-top:40px;max-width:820px}
+  .codice{margin-top:22px;color:var(--chiaro);font-size:16px}
+  .codice b{color:var(--giallo);letter-spacing:.04em}
+  @media (max-width:900px){.prezzo{font-size:26px}}
+</style>
+
+<script>
+  // Codice partner dal collegamento (?c=SIGLA): solo lettere, numeri e trattino, massimo 20 caratteri.
+  const grezzo = new URLSearchParams(location.search).get('c') || '';
+  const codice = /^[A-Za-z0-9-]{2,20}$/.test(grezzo) ? grezzo.toUpperCase() : '';
+  if (codice) {
+    const riquadro = document.getElementById('codice');
+    const testo = document.getElementById('codice-testo');
+    if (riquadro && testo) {
+      testo.textContent = codice;
+      riquadro.hidden = false;
+    }
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]').forEach((a) => {
+      // encodeURIComponent e non URLSearchParams: gli spazi restano %20 e non diventano +
+      const m = a.href.match(/[?&]text=([^&]*)/);
+      const msg = m ? decodeURIComponent(m[1]) : '';
+      a.href = a.href.replace(/([?&]text=)[^&]*/, `$1${encodeURIComponent(`${msg} (codice ${codice})`)}`);
+    });
+  }
+</script>
